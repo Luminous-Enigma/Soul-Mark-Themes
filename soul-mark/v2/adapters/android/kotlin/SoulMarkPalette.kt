@@ -1,0 +1,101 @@
+package com.luminousenigma.soulmark
+
+import org.json.JSONArray
+import org.json.JSONObject
+
+/**
+ * Soul Mark's app palette (soul-mark/v2/src/app-palette.ts), as the engine composed it: every color
+ * an app paints with, every text already measured at WCAG AA. Colors are ARGB longs (0xAARRGGBB),
+ * ready for Compose's Color(long). Copied unchanged from Soul-Mark-Themes, adapters/android.
+ */
+data class SoulMarkPalette(
+    val family: String,
+    val isDark: Boolean,
+    val background: Background,
+    /** Cards and sheets (see-through on Glass). */
+    val panel: Long,
+    /** Fields, chips, the selected row (always solid). */
+    val raised: Long,
+    val sunken: Long,
+    /** Hairlines (decoration). */
+    val hair: Long,
+    val text: Long,
+    val textSoft: Long,
+    val muted: Long,
+    /** Accent words and links. */
+    val accent: Long,
+    /** Accent lines, outlines and icons. */
+    val accentAlt: Long,
+    /** Filled buttons, and the text on them. */
+    val accentFill: Long,
+    val onAccent: Long,
+    val green: Long,
+    val orange: Long,
+    val red: Long,
+    val neon: Neon?,
+    val glass: Glass?,
+) {
+    /** kind: solid (one color), vertical or elliptical (a fade from the top), or picture (Glass). */
+    data class Background(val kind: String, val colors: List<Long>, val picture: String?, val pictureIsFade: Boolean)
+
+    /** Neon: the glow around panels (bloom 0 to ~0.22) and the faint grid (line strength 0 to ~0.14). */
+    data class Neon(val glow: Long, val bloom: Double, val grid: Double, val menuGrid: Double)
+
+    /** Glass: the page glass laid over the picture, the blur in px, the smoke on the picture, guide lines. */
+    data class Glass(val page: Long, val blur: Double, val smoke: Long, val lines: Long)
+
+    companion object {
+        /** "#RRGGBB" or "#RRGGBBAA" as 0xAARRGGBB. */
+        fun color(hex: String): Long {
+            val h = hex.removePrefix("#")
+            val rgb = h.substring(0, 6).toLong(16)
+            val a = if (h.length >= 8) h.substring(6, 8).toLong(16) else 0xFF
+            return (a shl 24) or rgb
+        }
+
+        fun fromJson(o: JSONObject): SoulMarkPalette {
+            val bg = o.getJSONObject("background")
+            val neon = o.optJSONObject("neon")
+            val glass = o.optJSONObject("glass")
+            return SoulMarkPalette(
+                family = o.getString("family"),
+                isDark = o.getBoolean("isDark"),
+                background = Background(
+                    kind = bg.getString("kind"),
+                    colors = bg.getJSONArray("colors").colors(),
+                    picture = bg.optString("picture").ifEmpty { null },
+                    pictureIsFade = bg.optBoolean("pictureIsFade", false),
+                ),
+                panel = color(o.getString("panel")),
+                raised = color(o.getString("raised")),
+                sunken = color(o.getString("sunken")),
+                hair = color(o.getString("hair")),
+                text = color(o.getString("text")),
+                textSoft = color(o.getString("textSoft")),
+                muted = color(o.getString("muted")),
+                accent = color(o.getString("accent")),
+                accentAlt = color(o.getString("accentAlt")),
+                accentFill = color(o.getString("accentFill")),
+                onAccent = color(o.getString("onAccent")),
+                green = color(o.getString("green")),
+                orange = color(o.getString("orange")),
+                red = color(o.getString("red")),
+                neon = neon?.let { Neon(color(it.getString("glow")), it.getDouble("bloom"), it.getDouble("grid"), it.getDouble("menuGrid")) },
+                glass = glass?.let { Glass(color(it.getString("page")), it.getDouble("blur"), color(it.getString("smoke")), color(it.getString("lines"))) },
+            )
+        }
+
+        internal fun JSONArray.colors(): List<Long> = (0 until length()).map { color(getString(it)) }
+    }
+}
+
+/** A choice composed: its palette, the theme code to share (SM1 to SM4), and what the guard moved. */
+data class SoulMarkComposed(val palette: SoulMarkPalette, val code: String, val notes: List<String>) {
+    companion object {
+        fun fromJson(o: JSONObject) = SoulMarkComposed(
+            palette = SoulMarkPalette.fromJson(o.getJSONObject("palette")),
+            code = o.getString("code"),
+            notes = o.getJSONArray("notes").let { a -> (0 until a.length()).map { a.getString(it) } },
+        )
+    }
+}

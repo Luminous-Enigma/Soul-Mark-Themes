@@ -2,6 +2,21 @@
 
 Soul Mark v2's core. Versions follow semantic versioning (breaking.feature.fix).
 
+
+## Unreleased (30 Nov 2026): the app palette and the Android adapter
+
+- **`src/app-palette.ts`:** any Soul Mark choice (Solid Tones, Gradients, Neon, Glass) as one flat palette
+  for apps (page background, panels, raised controls, hairlines, text, soft text, muted, accent, accent
+  fill and its label, green, orange, red, plus Neon's glow and Glass's picture and page glass), with
+  `families()`, `composeChoice()` and `choiceFromCode()`. Soft and muted text are the engine's ink at the
+  opacities it measures. On Glass, status colors are fitted again to the glass over the darkest and the
+  lightest picture (the base theme fitted them to solid surfaces); where no shade in the usual band
+  reaches AA there, the hue moves further in lightness until it does.
+- **`src/app-palette.spec.ts`:** every signature of every family reads at AA in the app palette (57 tests).
+- **`adapters/android`:** the engine and app palette in one 34 KB script for Android's JavaScriptSandbox,
+  every signature composed ahead (`dist/signatures.json`), and the Kotlin that reads them. For VidScripter
+  and Watchers.
+
 ## Unreleased
 
 - Renamed so no Soul Mark look shares a name with ArtCraft's own themes (ArtCraft has Aurora and
