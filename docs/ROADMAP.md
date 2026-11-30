@@ -42,8 +42,10 @@ screenshotted in the real app; `soul-mark/v2/scripts/compare-copy.mjs` fails if 
 - [x] **Agent tests:** four tasks (can do, must refuse or ask, must not be fooled, must catch),
       graded by code. The runner (`npm run eval`) runs them against Claude or DeepSeek within a
       dollar cap; the first paid runs are under way, with results in `soul-mark/v2/evals/results/`.
-- [ ] **Adapters:** web (CSS variables) and Tailwind are done through `export`; Android/Compose
-      (from VidScripter's port) is still to come.
+- [x] **Adapters:** web (CSS variables) and Tailwind are done through `export`. Android (30 Nov 2026):
+      `soul-mark/v2/adapters/android`, the exact engine bundled for Android's JavaScriptSandbox, every
+      signature composed ahead, and the Kotlin to read it. The app palette (`src/app-palette.ts`) gives
+      every app the same flat palette from any family, measured at AA for every signature.
 
 ## 3. Soul Mark: Gradients
 
