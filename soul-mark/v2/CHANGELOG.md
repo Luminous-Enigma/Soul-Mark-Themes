@@ -3,6 +3,13 @@
 Soul Mark v2's core. Versions follow semantic versioning (breaking.feature.fix).
 
 
+## Unreleased (1 Dec 2026): Transparency follows the Frost switch; glass bars in the standard
+
+- **Glass:** linked to Frost, Transparency now follows the Frost switch, not its amount. With Frost on at
+  0 the glass is clear and Transparency still applies; before, it was silently ignored (owner: it
+  "stopped working"). Frost switched off still makes menus and panels a full layer, as before. New test.
+- **The standard** (`docs/STANDARD.md`): Ensemble's glass bars are the signature for every Glass app.
+
 ## Unreleased (1 Dec 2026): Glass's full settings for apps
 
 - **App palette, Glass:** the fills as measured (`fill` for the page glass, `stackedFill` for menus and

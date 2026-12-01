@@ -93,6 +93,12 @@ Tick every line for every family before calling an app's Soul Mark done.
       from Quartz.
 - [ ] Drawn for real: the picture behind every screen, Frost blurring it, Darkened's smoke, the page
       glass, panels at the stacked fill.
+- [ ] **Glass bars, the signature** (owner, 1 Dec 2026, from Ensemble): the top bar and the tab bar
+      float over the page; content scrolls underneath and shows through each bar, blurred. A bar is
+      a sheet of the theme's glass at the engine's "glass over your work" fill (`overWorkFill`), so
+      its labels read over anything that scrolls by, blurred by Frost (the top bar always at least a
+      light frost, 14 px, as Ensemble's). Lists leave room at their end so nothing stays hidden
+      under the tab bar.
 
 ## Where each app stands
 
