@@ -30,7 +30,12 @@ object SoulMarkEngine {
         if (!available()) return null
         runCatching {
             val iso = isolate ?: run {
-                val sb = sandbox ?: JavaScriptSandbox.createConnectedInstanceAsync(context.applicationContext).await().also { sandbox = it }
+                val sb =
+                    sandbox
+                        ?: JavaScriptSandbox.createConnectedInstanceAsync(context.applicationContext).await().also {
+                            sandbox =
+                                it
+                        }
                 sb.createIsolate().also { iso ->
                     val script = context.assets.open(ASSET).bufferedReader().use { it.readText() }
                     iso.evaluateJavaScriptAsync(script).await()

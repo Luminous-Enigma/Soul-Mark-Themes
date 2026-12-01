@@ -33,7 +33,7 @@ data class SoulMarkPalette(
     val orange: Long,
     val red: Long,
     val neon: Neon?,
-    val glass: Glass?,
+    val glass: Glass?
 ) {
     /** kind: solid (one color), vertical or elliptical (a fade from the top), or picture (Glass). */
     data class Background(val kind: String, val colors: List<Long>, val picture: String?, val pictureIsFade: Boolean)
@@ -45,12 +45,18 @@ data class SoulMarkPalette(
     data class Glass(val page: Long, val blur: Double, val smoke: Long, val lines: Long)
 
     companion object {
+        private const val HEX_RADIX = 16
+        private const val RGB_DIGITS = 6
+        private const val RGBA_DIGITS = 8
+        private const val ALPHA_SHIFT = 24
+        private const val OPAQUE = 0xFFL
+
         /** "#RRGGBB" or "#RRGGBBAA" as 0xAARRGGBB. */
         fun color(hex: String): Long {
             val h = hex.removePrefix("#")
-            val rgb = h.substring(0, 6).toLong(16)
-            val a = if (h.length >= 8) h.substring(6, 8).toLong(16) else 0xFF
-            return (a shl 24) or rgb
+            val rgb = h.substring(0, RGB_DIGITS).toLong(HEX_RADIX)
+            val alpha = if (h.length >= RGBA_DIGITS) h.substring(RGB_DIGITS, RGBA_DIGITS).toLong(HEX_RADIX) else OPAQUE
+            return (alpha shl ALPHA_SHIFT) or rgb
         }
 
         fun fromJson(o: JSONObject): SoulMarkPalette {
@@ -64,7 +70,7 @@ data class SoulMarkPalette(
                     kind = bg.getString("kind"),
                     colors = bg.getJSONArray("colors").colors(),
                     picture = bg.optString("picture").ifEmpty { null },
-                    pictureIsFade = bg.optBoolean("pictureIsFade", false),
+                    pictureIsFade = bg.optBoolean("pictureIsFade", false)
                 ),
                 panel = color(o.getString("panel")),
                 raised = color(o.getString("raised")),
@@ -80,8 +86,22 @@ data class SoulMarkPalette(
                 green = color(o.getString("green")),
                 orange = color(o.getString("orange")),
                 red = color(o.getString("red")),
-                neon = neon?.let { Neon(color(it.getString("glow")), it.getDouble("bloom"), it.getDouble("grid"), it.getDouble("menuGrid")) },
-                glass = glass?.let { Glass(color(it.getString("page")), it.getDouble("blur"), color(it.getString("smoke")), color(it.getString("lines"))) },
+                neon = neon?.let {
+                    Neon(
+                        color(it.getString("glow")),
+                        it.getDouble("bloom"),
+                        it.getDouble("grid"),
+                        it.getDouble("menuGrid")
+                    )
+                },
+                glass = glass?.let {
+                    Glass(
+                        color(it.getString("page")),
+                        it.getDouble("blur"),
+                        color(it.getString("smoke")),
+                        color(it.getString("lines"))
+                    )
+                }
             )
         }
 
@@ -95,7 +115,7 @@ data class SoulMarkComposed(val palette: SoulMarkPalette, val code: String, val 
         fun fromJson(o: JSONObject) = SoulMarkComposed(
             palette = SoulMarkPalette.fromJson(o.getJSONObject("palette")),
             code = o.getString("code"),
-            notes = o.getJSONArray("notes").let { a -> (0 until a.length()).map { a.getString(it) } },
+            notes = o.getJSONArray("notes").let { a -> (0 until a.length()).map { a.getString(it) } }
         )
     }
 }
