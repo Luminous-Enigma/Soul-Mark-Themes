@@ -63,7 +63,7 @@ const seedsInput = {
     .max(1)
     .optional()
     .describe("Glass only: how much the menus' and panels' own glass covers, 0 to 1. Default 0.09. The guard raises it only as far as their text needs."),
-  linked: z.boolean().optional().describe("Glass only: Transparency applies only while frosted. Default true."),
+  linked: z.boolean().optional().describe("Glass only: Transparency applies only while the Frost switch is on. Default true."),
   darkened: z.number().min(0).max(100).optional().describe("Glass only: a smoky tint, 0 to 100. Default 50 (used when darkOn)."),
   darkOn: z.boolean().optional().describe("Glass only: Darkened on or off. Default false."),
   lines: z.enum(["light", "dark"]).optional().describe("Glass only: the 3D editor's guide lines. Default light; dark is meant for light glass."),
