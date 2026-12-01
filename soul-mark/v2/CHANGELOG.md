@@ -21,7 +21,8 @@ Soul Mark v2's core. Versions follow semantic versioning (breaking.feature.fix).
   alternative), for the "chosen → used" chips and "Use a lighter / deeper shade instead".
 - **The Soul Mark standard** (`docs/STANDARD.md`, owner 1 Dec 2026): ArtCraft's suite is what every
   app's Soul Mark must match, with the checklist and where each app stands.
-- **Tests:** 6 more in `app-palette.spec.ts` (63).
+- **Neon's halo:** `palette.neon.halo`, Glowing text's halo as measured (0 when off), so apps draw it.
+- **Tests:** 7 more in `app-palette.spec.ts` (64).
 
 ## Unreleased (30 Nov 2026): the app palette and the Android adapter
 
