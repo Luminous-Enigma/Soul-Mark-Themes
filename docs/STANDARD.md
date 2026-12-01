@@ -102,16 +102,18 @@ Checked against the list above. Update this whenever an app's Soul Mark changes.
 |--------------------|-------------|-----------|----------|----------|------------|-----------------------------------------|
 | ArtCraft           | standard    | standard  | standard | standard | 1 Dec 2026 | The reference                           |
 | Ensemble Editor    | to audit    | to audit  | to audit | close    | 1 Dec 2026 | Glass matched ArtCraft's set on 30 Nov  |
-| VidScripter        | standard    | standard  | standard | standard | 1 Dec 2026 | 0.31.0; no system color wheel           |
-| Wisdom Collections | gaps        | gaps      | gaps     | gaps     | 1 Dec 2026 | No own photo, Transparency, Link, Lines |
-| Watchers           | gaps        | gaps      | gaps     | gaps     | 1 Dec 2026 | Signatures, accent and code only        |
+| VidScripter        | standard    | standard  | standard | standard | 1 Dec 2026 | 0.31.0, merged; no system color wheel   |
+| Wisdom Collections | standard    | standard  | standard | standard | 1 Dec 2026 | twentyseven #72, merged                 |
+| Watchers           | standard    | standard  | standard | standard | 1 Dec 2026 | Watchers #4, waiting on CI              |
 
 ### Known gaps
 
 - **VidScripter (0.31.0):** everything on the list except ArtCraft's system color wheel beside the hex
   box (Android has none built in). Lines color the hairlines; Grid on menus is drawn on the bottom bar.
   Waiting on CI and the phone check.
-- **Wisdom Collections:** Glass's own photo, Transparency, Link, Lines and readout; Neon's glow on
-  cards; the rest of the checklist not yet audited line by line.
-- **Watchers:** most of the checklist; Glass pictures are not drawn yet.
+- **Wisdom Collections:** everything on the list. Lines color the hairlines; Grid on menus runs through the
+  tab bar.
+- **Watchers:** everything on the list. It has no color wheel beside the hex box, and no menu bars, so Grid on
+  menus runs inside the floating watcher panels; Lines color the hairlines; floating watchers keep the glass
+  colors only, with no picture behind them.
 - **Ensemble Editor:** audit Solid Tones, Gradients and Neon line by line.
