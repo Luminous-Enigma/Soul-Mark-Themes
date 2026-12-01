@@ -3,6 +3,20 @@
 Soul Mark v2's core. Versions follow semantic versioning (breaking.feature.fix).
 
 
+## Unreleased (1 Dec 2026): Glass's full settings for apps
+
+- **App palette, Glass:** the fills as measured (`fill` for the page glass, `stackedFill` for menus and
+  panels, `overWorkFill` for glass over work), so an app can show ArtCraft's readout ("Measured over black
+  and white behind the glass…"). Glass notes now include the base theme's notes, as ArtCraft shows them.
+- **Every composed choice** carries `shortfalls` (empty with the guard on), for the "Below the readability
+  line" list with the guard off.
+- **`glassPictures()` and `accentRows()`:** the Glass pictures and the Classic and Wheel accent rows, so an
+  app's pickers offer exactly what ArtCraft's do. The Android adapter writes both into `signatures.json`
+  and the Kotlin reads them (`SoulMarkCatalog.glassPictures`, `accentRows`; `SoulMarkComposed.shortfalls`;
+  `SoulMarkPalette.Glass.fill`, `stackedFill`, `overWorkFill`). Old JSON still reads (defaults).
+- **Tests:** 3 more in `app-palette.spec.ts` (60): the fills and Link behave as the engine says, no
+  shortfall with the guard on, the pickers' lists.
+
 ## Unreleased (30 Nov 2026): the app palette and the Android adapter
 
 - **`src/app-palette.ts`:** any Soul Mark choice (Solid Tones, Gradients, Neon, Glass) as one flat palette

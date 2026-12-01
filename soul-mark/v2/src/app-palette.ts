@@ -13,7 +13,7 @@
  * textFade), written as #RRGGBBAA, so what an app draws is exactly what was measured.
  */
 import type { Hex } from "./contrast";
-import { SIGNATURE_GRADIENTS, SIGNATURE_THEMES } from "./presets";
+import { ACCENTS, SIGNATURE_GRADIENTS, SIGNATURE_THEMES, WHEEL } from "./presets";
 import { SOUL_MARK_STARTER, composeSoulMark, decodeSeeds, encodeSeeds, sanitizeSeeds, type SoulMark, type SoulMarkSeeds } from "./soul-mark";
 import { BLOOM_MAX, GRID_MAX, composeNeon, decodeNeon, encodeNeon, type NeonSeeds } from "./neon";
 import { NEON_SIGNATURES } from "./neon-presets";
@@ -72,8 +72,15 @@ export interface AppPalette {
   red: Hex;
   /** Neon only: the glow around panels and the faint grid. */
   neon: { glow: Hex; bloom: number; grid: number; menuGrid: number } | null;
-  /** Glass only: the page glass over the picture, and the smoke on the picture. */
-  glass: { page: string; blur: number; smoke: string; lines: Hex } | null;
+  /**
+   * Glass only: the page glass over the picture, the blur (CSS px), the smoke on the picture and the
+   * guide lines; and the fills as measured, 0 to 1: the page glass, menus and panels stacked on it,
+   * and glass straight over work (both together).
+   */
+  glass: {
+    page: string; blur: number; smoke: string; lines: Hex;
+    fill: number; stackedFill: number; overWorkFill: number;
+  } | null;
 }
 
 export interface ComposedChoice {
@@ -82,6 +89,8 @@ export interface ComposedChoice {
   code: string;
   /** What the guard moved, in plain words. */
   notes: string[];
+  /** With the guard off: what falls short of WCAG AA (measured ratio against the floor it needs). */
+  shortfalls: { label: string; ratio: number; floor: number }[];
 }
 
 export interface SignatureItem {
@@ -183,7 +192,10 @@ export function composeChoice(choice: ThemeChoice | null | undefined): ComposedC
     const pic = GLASS_PICTURES.find((x) => x.id === g.seeds.picture);
     p.background = { kind: "picture", colors: pic && pic.colors ? [...pic.colors] : [], picture: g.seeds.picture, pictureIsFade: !!(pic && pic.kind === "fade") };
     p.panel = withAlpha(g.mark.tokens.panel, g.stackedFill);
-    p.glass = { page: withAlpha(g.mark.tokens.bg, g.fill), blur: g.blur, smoke: withAlpha("#101214" as Hex, g.smoke), lines: g.lines };
+    p.glass = {
+      page: withAlpha(g.mark.tokens.bg, g.fill), blur: g.blur, smoke: withAlpha("#101214" as Hex, g.smoke), lines: g.lines,
+      fill: g.fill, stackedFill: g.stackedFill, overWorkFill: g.overWorkFill,
+    };
     // Status colors sit on glass over the picture, not on the solid surfaces the base theme fitted
     // them to: the engine fits them again to the page glass and the panels over the darkest and the
     // lightest picture (guard off: as chosen).
@@ -200,7 +212,7 @@ export function composeChoice(choice: ThemeChoice | null | undefined): ComposedC
     p.green = meaning(g.mark, "green", p.green, inks);
     p.orange = meaning(g.mark, "orange", p.orange, inks);
     p.red = meaning(g.mark, "red", p.red, inks);
-    return { palette: p, code: encodeGlass(g.seeds), notes: g.notes.map((n) => n.message) };
+    return { palette: p, code: encodeGlass(g.seeds), notes: [...g.mark.notes, ...g.notes].map((n) => n.message), shortfalls: short(g.shortfalls) };
   }
   if (c.family === "neon") {
     const n = composeNeon(c.seeds as NeonSeeds);
@@ -208,11 +220,11 @@ export function composeChoice(choice: ThemeChoice | null | undefined): ComposedC
       n.text ? n.text.ink : n.mark.tokens.white, n.text ? n.text.fg : n.mark.tokens.fg);
     p.onAccent = n.mark.tokens.white; // labels on filled buttons stay as the base theme made them
     p.neon = { glow: n.glow, bloom: n.bloom * BLOOM_MAX, grid: n.grid * GRID_MAX, menuGrid: n.menuGrid };
-    return { palette: p, code: encodeNeon(n.seeds), notes: n.notes.map((x) => x.message) };
+    return { palette: p, code: encodeNeon(n.seeds), notes: n.notes.map((x) => x.message), shortfalls: short(n.shortfalls) };
   }
   const mark = composeSoulMark(c.seeds as SoulMarkSeeds);
   const family: Family = mark.gradient ? "gradients" : "solid";
-  return { palette: basePalette(family, mark), code: encodeSeeds(mark.seeds), notes: mark.notes.map((x) => x.message) };
+  return { palette: basePalette(family, mark), code: encodeSeeds(mark.seeds), notes: mark.notes.map((x) => x.message), shortfalls: short(mark.shortfalls) };
 }
 
 /** A theme code (SM1 to SM4) back into a choice; null if it isn't one. */
@@ -223,4 +235,22 @@ export function choiceFromCode(code: string): ThemeChoice | null {
   const seeds = decodeSeeds(s);
   if (!seeds) return null;
   return { family: seeds.color2 ? "gradients" : "solid", seeds };
+}
+
+/** Shortfalls as plain data (only reported with the guard off; the guard leaves none). */
+function short(list: { label: string; ratio: number; floor: number }[]): ComposedChoice["shortfalls"] {
+  return list.map(({ label, ratio, floor }) => ({ label, ratio, floor }));
+}
+
+/** The pictures Glass can sit over (starters and fades; an app adds the person's own as "custom"). */
+export function glassPictures(): { id: string; name: string; kind: "image" | "fade"; colors: string[] }[] {
+  return GLASS_PICTURES.map((p) => ({ id: p.id, name: p.name, kind: p.kind, colors: p.colors ? [...p.colors] : [] }));
+}
+
+/** The accent rows every Soul Mark picker offers: Classic and the painter's Wheel. */
+export function accentRows(): { label: string; colors: { name: string; hex: Hex }[] }[] {
+  return [["Classic", ACCENTS], ["Wheel", WHEEL]].map(([label, row]) => ({
+    label: label as string,
+    colors: (row as [string, Hex][]).map(([name, hex]) => ({ name, hex })),
+  }));
 }

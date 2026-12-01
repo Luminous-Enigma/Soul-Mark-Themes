@@ -2,7 +2,7 @@
 // an app draws text in reads at WCAG AA on every surface it sits on, measured here on the palette
 // exactly as an app gets it (see-through colors laid over what is behind them first).
 import { contrastRatio, type Hex } from "./contrast";
-import { choiceFromCode, composeChoice, DEFAULT_CHOICE, families, over, type AppPalette } from "./app-palette";
+import { accentRows, choiceFromCode, composeChoice, DEFAULT_CHOICE, families, glassPictures, over, type AppPalette } from "./app-palette";
 import { AA } from "./soul-mark";
 
 const BLACK = "#000000" as Hex;
@@ -62,4 +62,39 @@ describe("the app palette", () => {
     expect(pick("solid").neon).toBeNull();
     expect(["vertical", "elliptical"]).toContain(pick("gradients").background.kind);
   });
+
+  it("reports Glass's fills as measured, and Transparency and Link move them as the engine says", () => {
+    const quartz = families().find((x) => x.family === "glass")!.items[0].seeds as Record<string, unknown>;
+    const glass = (more: Record<string, unknown>) => composeChoice({ family: "glass", seeds: { ...quartz, ...more } as never }).palette.glass!;
+    const g = glass({});
+    for (const v of [g.fill, g.stackedFill, g.overWorkFill]) expect(v).toBeGreaterThanOrEqual(0), expect(v).toBeLessThanOrEqual(1);
+    // Over work is the page and the menu together.
+    expect(g.overWorkFill).toBeCloseTo(1 - (1 - g.fill) * (1 - g.stackedFill), 2);
+    // Linked with Frost off: menus and panels are a full layer of glass, as ArtCraft says.
+    expect(glass({ frostOn: false, linked: true }).stackedFill).toBe(g.fill);
+    // Unlinked: Transparency applies, never thinner than text needs.
+    const thick = glass({ frostOn: false, linked: false, transparency: 0.9 }).stackedFill;
+    const thin = glass({ frostOn: false, linked: false, transparency: 0.0 }).stackedFill;
+    expect(thick).toBeGreaterThanOrEqual(thin);
+    // Frost blurs the picture and never changes the fills.
+    expect(glass({ frostOn: true, frost: 100 }).blur).toBeGreaterThan(glass({ frostOn: true, frost: 10 }).blur);
+    expect(glass({ frostOn: false }).blur).toBe(0);
+  });
+
+  it("leaves no shortfall with the guard on, and names them with it off", () => {
+    for (const item of all) expect(composeChoice({ family: item.family, seeds: item.seeds } as never).shortfalls).toEqual([]);
+    const quartz = families().find((x) => x.family === "glass")!.items[0].seeds as Record<string, unknown>;
+    const bare = composeChoice({ family: "glass", seeds: { ...quartz, guard: false, fill: 0 } as never });
+    expect(bare.shortfalls.length).toBeGreaterThan(0);
+    for (const f of bare.shortfalls) expect(f.ratio).toBeLessThan(f.floor);
+  });
+
+  it("offers the Glass pictures and the accent rows the pickers show", () => {
+    const pics = glassPictures();
+    expect(pics.map((p) => p.id)).toContain("quartz");
+    for (const p of pics) expect(p.kind === "fade" ? p.colors.length : 1).toBeGreaterThan(0);
+    expect(accentRows().map((r) => r.label)).toEqual(["Classic", "Wheel"]);
+    expect(accentRows()[1].colors).toHaveLength(12);
+  });
 });
+

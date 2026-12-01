@@ -1,5 +1,6 @@
 package com.luminousenigma.soulmark
 
+import android.annotation.SuppressLint
 import android.content.Context
 import androidx.concurrent.futures.await
 import androidx.javascriptengine.JavaScriptIsolate
@@ -21,6 +22,10 @@ import org.json.JSONObject
 object SoulMarkEngine {
     const val ASSET = "soulmark/soul-mark-engine.js"
     private val lock = Mutex()
+
+    // One sandbox for the whole app. It holds only the application context (created below from
+    // context.applicationContext), which lives as long as the app, so this is no leak.
+    @SuppressLint("StaticFieldLeak")
     private var sandbox: JavaScriptSandbox? = null
     private var isolate: JavaScriptIsolate? = null
 
@@ -30,12 +35,8 @@ object SoulMarkEngine {
         if (!available()) return null
         runCatching {
             val iso = isolate ?: run {
-                val sb =
-                    sandbox
-                        ?: JavaScriptSandbox.createConnectedInstanceAsync(context.applicationContext).await().also {
-                            sandbox =
-                                it
-                        }
+                val sb = sandbox ?: JavaScriptSandbox.createConnectedInstanceAsync(context.applicationContext).await()
+                sandbox = sb
                 sb.createIsolate().also { iso ->
                     val script = context.assets.open(ASSET).bufferedReader().use { it.readText() }
                     iso.evaluateJavaScriptAsync(script).await()

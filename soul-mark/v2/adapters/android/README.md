@@ -10,7 +10,7 @@ The exact Soul Mark engine for Android apps written in Kotlin (Compose or Views)
 | `../../src/app-palette.ts`   | The app palette: any choice (Solid Tones, Gradients, Neon, Glass) as one flat set of colors |
 | `entry.ts`, `build.mjs`      | Bundle the engine and the app palette into one script; compose every signature            |
 | `dist/soul-mark-engine.js`   | The engine, 34 KB. The app runs it on the phone (JavaScriptSandbox)                        |
-| `dist/signatures.json`       | Every signature, already composed: the app paints at once, even without the sandbox        |
+| `dist/signatures.json`       | Every signature, already composed (the app paints at once, even without the sandbox), plus the Glass pictures and accent rows |
 | `kotlin/SoulMarkPalette.kt`  | The palette and composed result, read from the engine's JSON (colors as ARGB longs)        |
 | `kotlin/SoulMarkCatalog.kt`  | The signatures, from assets                                                               |
 | `kotlin/SoulMarkEngine.kt`   | Runs the engine for "Mark it with your own taste" and theme codes                          |
