@@ -102,16 +102,15 @@ Checked against the list above. Update this whenever an app's Soul Mark changes.
 |--------------------|-------------|-----------|----------|----------|------------|-----------------------------------------|
 | ArtCraft           | standard    | standard  | standard | standard | 1 Dec 2026 | The reference                           |
 | Ensemble Editor    | to audit    | to audit  | to audit | close    | 1 Dec 2026 | Glass matched ArtCraft's set on 30 Nov  |
-| VidScripter        | gaps        | gaps      | gaps     | close    | 1 Dec 2026 | 0.31.0 Glass; see the gap list below    |
+| VidScripter        | standard    | standard  | standard | standard | 1 Dec 2026 | 0.31.0; no system color wheel           |
 | Wisdom Collections | gaps        | gaps      | gaps     | gaps     | 1 Dec 2026 | No own photo, Transparency, Link, Lines |
 | Watchers           | gaps        | gaps      | gaps     | gaps     | 1 Dec 2026 | Signatures, accent and code only        |
 
 ### Known gaps
 
-- **VidScripter (0.31.0):** picker rows from `pickers()` (Light and Deep accent rows, Bold
-  backgrounds, gradient "Fade to", Neon's rows), hard-to-read marks, notes in full with the
-  alternative shade, Neon Fade and Grid on menus, Add or Remove color 3, Start again and About for
-  Solid Tones, Gradients and Neon, Copied, "Not a Soul Mark code".
+- **VidScripter (0.31.0):** everything on the list except ArtCraft's system color wheel beside the hex
+  box (Android has none built in). Lines color the hairlines; Grid on menus is drawn on the bottom bar.
+  Waiting on CI and the phone check.
 - **Wisdom Collections:** Glass's own photo, Transparency, Link, Lines and readout; Neon's glow on
   cards; the rest of the checklist not yet audited line by line.
 - **Watchers:** most of the checklist; Glass pictures are not drawn yet.
