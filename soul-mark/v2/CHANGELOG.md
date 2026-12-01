@@ -14,8 +14,14 @@ Soul Mark v2's core. Versions follow semantic versioning (breaking.feature.fix).
   app's pickers offer exactly what ArtCraft's do. The Android adapter writes both into `signatures.json`
   and the Kotlin reads them (`SoulMarkCatalog.glassPictures`, `accentRows`; `SoulMarkComposed.shortfalls`;
   `SoulMarkPalette.Glass.fill`, `stackedFill`, `overWorkFill`). Old JSON still reads (defaults).
-- **Tests:** 3 more in `app-palette.spec.ts` (60): the fills and Link behave as the engine says, no
-  shortfall with the guard on, the pickers' lists.
+- **`pickers()`:** every color picker's rows by family and field, exactly as ArtCraft offers them
+  (Primaries, Light, Deep and Bold backgrounds; Classic, Wheel, Light and Deep accents; "Fade to";
+  Neon's rows and fade ends). **`hardColors()`:** the swatches the guard would move, for marking them
+  hard to read with the guard off. **`noteDetails`:** each note in full (kind, seed, chosen, used,
+  alternative), for the "chosen → used" chips and "Use a lighter / deeper shade instead".
+- **The Soul Mark standard** (`docs/STANDARD.md`, owner 1 Dec 2026): ArtCraft's suite is what every
+  app's Soul Mark must match, with the checklist and where each app stands.
+- **Tests:** 6 more in `app-palette.spec.ts` (63).
 
 ## Unreleased (30 Nov 2026): the app palette and the Android adapter
 

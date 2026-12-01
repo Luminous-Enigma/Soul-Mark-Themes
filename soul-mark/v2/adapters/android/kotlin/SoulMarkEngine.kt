@@ -7,6 +7,7 @@ import androidx.javascriptengine.JavaScriptIsolate
 import androidx.javascriptengine.JavaScriptSandbox
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import org.json.JSONArray
 import org.json.JSONObject
 
 /**
@@ -62,6 +63,21 @@ object SoulMarkEngine {
     /** A theme code (SM1 to SM4) back into a choice as JSON; null if it isn't one or the engine can't run. */
     suspend fun choiceFromCode(context: Context, code: String): String? =
         evaluate(context, "SoulMarkAndroid.fromCode(${JSONObject.quote(code.trim())})")?.takeIf { it != "null" }
+
+    /**
+     * With the guard off: which of [colors] ("#RRGGBB") the guard would move for [field] ("background"
+     * or "accent"), so a picker can mark them hard to read. Empty when the engine can't run.
+     */
+    suspend fun hardColors(context: Context, choiceJson: String, field: String, colors: List<String>): Set<String> {
+        val list = JSONArray(colors).toString()
+        val out = evaluate(
+            context,
+            "SoulMarkAndroid.hardColors(" +
+                "${JSONObject.quote(choiceJson)}, ${JSONObject.quote(field)}, ${JSONObject.quote(list)})"
+        ) ?: return emptySet()
+        return runCatching { JSONArray(out).let { a -> (0 until a.length()).map { a.getString(it) }.toSet() } }
+            .getOrDefault(emptySet())
+    }
 
     private fun close() {
         runCatching { isolate?.close() }

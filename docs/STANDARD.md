@@ -1,0 +1,118 @@
+# The Soul Mark standard
+
+**Owner's rule (Luminous, 1 Dec 2026):** the Soul Mark suite built for ArtCraft is **the standard**
+for Soul Mark. Until the owner sets a new precedent, every app's Soul Mark (a first install or any
+update) offers the same settings and abilities as ArtCraft's, in the same order and words. It is
+the most advanced Soul Mark there is.
+
+The reference is ArtCraft's Appearance settings (`AppearanceSection.tsx` and `theme/`, the
+`soul-mark-gradients` branch of the ArtCraft contribution). Its theme engine files are the same
+files as `soul-mark/v2/src` here (checked 1 Dec 2026: `soul-mark.ts`, `neon.ts`, `glass.ts`,
+`presets.ts`, `glass-presets.ts`, `contrast.ts` identical; `meaning.ts` differs only in where it
+reads the status colors from).
+
+An app may change only what its platform forces, and says so in its own docs:
+
+- Words that name an ArtCraft feature become the app's own ("Buttons like Generate" becomes that
+  app's main button, or just "Buttons").
+- Glass's **3D lines** color whatever guide lines the app has; with none, its hairlines.
+- **Grid on menus** applies where the app has menus or dialogs over the page.
+
+Everything else is required. Missing a part is a gap, not a choice: list it under "Where each app
+stands" below and close it.
+
+## What apps get from the engine
+
+Apps never pick a color themselves. Everything comes from `src/app-palette.ts` (web apps copy the
+engine; Android apps use `adapters/android`):
+
+| Need                                | From the engine                                          |
+|-------------------------------------|----------------------------------------------------------|
+| The four families and signatures    | `families()` (Android: `signatures.json`)                |
+| The palette, theme code, notes      | `composeChoice()`: `palette`, `code`, `notes`            |
+| Notes in full (chips, alternative)  | `composeChoice().noteDetails`                            |
+| Shortfalls with the guard off       | `composeChoice().shortfalls`                             |
+| Glass's measured readout            | `palette.glass.fill`, `stackedFill`, `overWorkFill`      |
+| Glass's pictures                    | `glassPictures()`                                        |
+| Every color picker's rows           | `pickers()`, by family and field                         |
+| Hard-to-read marks, guard off       | `hardColors(choice, field, colors)`                      |
+| A pasted code                       | `choiceFromCode()`                                       |
+
+## The checklist
+
+Tick every line for every family before calling an app's Soul Mark done.
+
+### All families
+
+- [ ] Theme chooser: the app's own look plus **Soul Mark: Solid Tones**, **Gradients**, **Neon** and
+      **Glass**, each with its subtitle (Solid colors, Flowing colors, Glowing lines, See-through
+      glass). "Applies instantly, to every screen."
+- [ ] Signature looks first, then "Mark it with your own taste" with its one-line hint.
+- [ ] **Readability guard** switch, with the on and off wording.
+- [ ] Every color picker shows its rows from `pickers()` with their labels, accepts a hex, and with
+      the guard off marks the hard-to-read swatches (Solid Tones and Gradients).
+- [ ] **Below the readability line** with the guard off (or "Nothing falls short").
+- [ ] **Readability** notes: each note with its icon by kind, "chosen → used" chips, and for a moved
+      background "Use a lighter / deeper shade instead". Guard off: "With the guard on" and what it
+      would change. No notes: "Every color is used exactly as you chose it."
+- [ ] **Theme code**: shown, Copy (with "Copied"), paste SM1 to SM4 and **Use code**, which opens the
+      code's own family; "Not a Soul Mark code" for anything else.
+- [ ] **Start again from …** for the family.
+- [ ] **About Soul Mark: <family>** at the very bottom, in ArtCraft's words.
+- [ ] Saved on the device and painted at once on the next start; every screen refreshes by itself
+      when the theme changes.
+
+### Solid Tones
+
+- [ ] Signature themes; Background (Primaries, Light, Deep; Bold with the guard off); Accent
+      (Classic, Wheel, Light, Deep); **Panel tint** (Subtle to Bold); **Text tone** (the
+      characters); Start again from the starter colors.
+
+### Gradients
+
+- [ ] Signature gradients, each drawn as its gradient; Color 1; **Shape** (Top to bottom, Elliptical
+      glow, each with a small preview); **Color 2** ("Fade to …" one-taps, then the background rows;
+      never color 1); **Add a third color** / **Color 3** / **Remove color 3**; Accent; Panel tint;
+      Text tone; Start again from Neon Deep.
+
+### Neon
+
+- [ ] Signature looks; Background (Neon, Deep, Fade tops); **Fade** (None, Void, Deep, Glass);
+      **Glow** (Neon, Wheel); Accent (Neon, Classic); **Glow strength** (A line to Bright); **Grid**;
+      **Grid on menus** (only with the grid on); **Glowing text** (its guard on and off wording);
+      Neon's notes and the base notes; Start again from the starter glow.
+- [ ] The glow is drawn: around panels, menus and buttons, the grid behind the page (and on menus
+      when chosen), glowing text when chosen.
+
+### Glass
+
+- [ ] Signature looks, each with its picture; Glass (Light, Dark); **Picture** (every starter and
+      fade with a thumbnail, **Upload your own**, then **Yours**); Accent (Classic, Wheel); **Frost**
+      on/off and 0 to 100; **Transparency**; **Link Transparency to Frost**; **Darkened** on/off and
+      0 to 100; **Lines** (dark only on light glass); the measured readout; Glass notes; Start again
+      from Quartz.
+- [ ] Drawn for real: the picture behind every screen, Frost blurring it, Darkened's smoke, the page
+      glass, panels at the stacked fill.
+
+## Where each app stands
+
+Checked against the list above. Update this whenever an app's Soul Mark changes.
+
+| App                | Solid Tones | Gradients | Neon     | Glass    | Checked    | Notes                                   |
+|--------------------|-------------|-----------|----------|----------|------------|-----------------------------------------|
+| ArtCraft           | standard    | standard  | standard | standard | 1 Dec 2026 | The reference                           |
+| Ensemble Editor    | to audit    | to audit  | to audit | close    | 1 Dec 2026 | Glass matched ArtCraft's set on 30 Nov  |
+| VidScripter        | gaps        | gaps      | gaps     | close    | 1 Dec 2026 | 0.31.0 Glass; see the gap list below    |
+| Wisdom Collections | gaps        | gaps      | gaps     | gaps     | 1 Dec 2026 | No own photo, Transparency, Link, Lines |
+| Watchers           | gaps        | gaps      | gaps     | gaps     | 1 Dec 2026 | Signatures, accent and code only        |
+
+### Known gaps
+
+- **VidScripter (0.31.0):** picker rows from `pickers()` (Light and Deep accent rows, Bold
+  backgrounds, gradient "Fade to", Neon's rows), hard-to-read marks, notes in full with the
+  alternative shade, Neon Fade and Grid on menus, Add or Remove color 3, Start again and About for
+  Solid Tones, Gradients and Neon, Copied, "Not a Soul Mark code".
+- **Wisdom Collections:** Glass's own photo, Transparency, Link, Lines and readout; Neon's glow on
+  cards; the rest of the checklist not yet audited line by line.
+- **Watchers:** most of the checklist; Glass pictures are not drawn yet.
+- **Ensemble Editor:** audit Solid Tones, Gradients and Neon line by line.
