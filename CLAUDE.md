@@ -17,6 +17,10 @@ Put the Baseline Rule checklist in every plan and pull request.
 ## This repo
 - **`soul-mark/v1/` is frozen.** It is exactly what was contributed to ArtCraft. Never edit it;
   changes go into v2.
+- **ArtCraft's suite is the standard** (owner, 1 Dec 2026): every app's Soul Mark, new or updated,
+  offers the same settings and abilities as ArtCraft's, until the owner sets a new precedent. The
+  checklist and where each app stands: `docs/STANDARD.md`. Check an app against it before calling
+  its Soul Mark done, and keep its row current.
 - **Readability is the promise.** Every theme keeps all text at WCAG AA; tests prove it over every
   ready-made combination. Never weaken a test to make it pass.
 - **Order of work** is in `docs/ROADMAP.md`. Next is Soul Mark: Glass: start with

@@ -1,11 +1,13 @@
 package com.luminousenigma.soulmark
 
+import android.annotation.SuppressLint
 import android.content.Context
 import androidx.concurrent.futures.await
 import androidx.javascriptengine.JavaScriptIsolate
 import androidx.javascriptengine.JavaScriptSandbox
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import org.json.JSONArray
 import org.json.JSONObject
 
 /**
@@ -21,6 +23,10 @@ import org.json.JSONObject
 object SoulMarkEngine {
     const val ASSET = "soulmark/soul-mark-engine.js"
     private val lock = Mutex()
+
+    // One sandbox for the whole app. It holds only the application context (created below from
+    // context.applicationContext), which lives as long as the app, so this is no leak.
+    @SuppressLint("StaticFieldLeak")
     private var sandbox: JavaScriptSandbox? = null
     private var isolate: JavaScriptIsolate? = null
 
@@ -30,12 +36,8 @@ object SoulMarkEngine {
         if (!available()) return null
         runCatching {
             val iso = isolate ?: run {
-                val sb =
-                    sandbox
-                        ?: JavaScriptSandbox.createConnectedInstanceAsync(context.applicationContext).await().also {
-                            sandbox =
-                                it
-                        }
+                val sb = sandbox ?: JavaScriptSandbox.createConnectedInstanceAsync(context.applicationContext).await()
+                sandbox = sb
                 sb.createIsolate().also { iso ->
                     val script = context.assets.open(ASSET).bufferedReader().use { it.readText() }
                     iso.evaluateJavaScriptAsync(script).await()
@@ -61,6 +63,21 @@ object SoulMarkEngine {
     /** A theme code (SM1 to SM4) back into a choice as JSON; null if it isn't one or the engine can't run. */
     suspend fun choiceFromCode(context: Context, code: String): String? =
         evaluate(context, "SoulMarkAndroid.fromCode(${JSONObject.quote(code.trim())})")?.takeIf { it != "null" }
+
+    /**
+     * With the guard off: which of [colors] ("#RRGGBB") the guard would move for [field] ("background"
+     * or "accent"), so a picker can mark them hard to read. Empty when the engine can't run.
+     */
+    suspend fun hardColors(context: Context, choiceJson: String, field: String, colors: List<String>): Set<String> {
+        val list = JSONArray(colors).toString()
+        val out = evaluate(
+            context,
+            "SoulMarkAndroid.hardColors(" +
+                "${JSONObject.quote(choiceJson)}, ${JSONObject.quote(field)}, ${JSONObject.quote(list)})"
+        ) ?: return emptySet()
+        return runCatching { JSONArray(out).let { a -> (0 until a.length()).map { a.getString(it) }.toSet() } }
+            .getOrDefault(emptySet())
+    }
 
     private fun close() {
         runCatching { isolate?.close() }

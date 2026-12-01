@@ -3,6 +3,27 @@
 Soul Mark v2's core. Versions follow semantic versioning (breaking.feature.fix).
 
 
+## Unreleased (1 Dec 2026): Glass's full settings for apps
+
+- **App palette, Glass:** the fills as measured (`fill` for the page glass, `stackedFill` for menus and
+  panels, `overWorkFill` for glass over work), so an app can show ArtCraft's readout ("Measured over black
+  and white behind the glass…"). Glass notes now include the base theme's notes, as ArtCraft shows them.
+- **Every composed choice** carries `shortfalls` (empty with the guard on), for the "Below the readability
+  line" list with the guard off.
+- **`glassPictures()` and `accentRows()`:** the Glass pictures and the Classic and Wheel accent rows, so an
+  app's pickers offer exactly what ArtCraft's do. The Android adapter writes both into `signatures.json`
+  and the Kotlin reads them (`SoulMarkCatalog.glassPictures`, `accentRows`; `SoulMarkComposed.shortfalls`;
+  `SoulMarkPalette.Glass.fill`, `stackedFill`, `overWorkFill`). Old JSON still reads (defaults).
+- **`pickers()`:** every color picker's rows by family and field, exactly as ArtCraft offers them
+  (Primaries, Light, Deep and Bold backgrounds; Classic, Wheel, Light and Deep accents; "Fade to";
+  Neon's rows and fade ends). **`hardColors()`:** the swatches the guard would move, for marking them
+  hard to read with the guard off. **`noteDetails`:** each note in full (kind, seed, chosen, used,
+  alternative), for the "chosen → used" chips and "Use a lighter / deeper shade instead".
+- **The Soul Mark standard** (`docs/STANDARD.md`, owner 1 Dec 2026): ArtCraft's suite is what every
+  app's Soul Mark must match, with the checklist and where each app stands.
+- **Neon's halo:** `palette.neon.halo`, Glowing text's halo as measured (0 when off), so apps draw it.
+- **Tests:** 7 more in `app-palette.spec.ts` (64).
+
 ## Unreleased (30 Nov 2026): the app palette and the Android adapter
 
 - **`src/app-palette.ts`:** any Soul Mark choice (Solid Tones, Gradients, Neon, Glass) as one flat palette

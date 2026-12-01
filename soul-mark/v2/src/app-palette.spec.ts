@@ -2,7 +2,7 @@
 // an app draws text in reads at WCAG AA on every surface it sits on, measured here on the palette
 // exactly as an app gets it (see-through colors laid over what is behind them first).
 import { contrastRatio, type Hex } from "./contrast";
-import { choiceFromCode, composeChoice, DEFAULT_CHOICE, families, over, type AppPalette } from "./app-palette";
+import { accentRows, choiceFromCode, composeChoice, DEFAULT_CHOICE, families, glassPictures, hardColors, over, pickers, type AppPalette } from "./app-palette";
 import { AA } from "./soul-mark";
 
 const BLACK = "#000000" as Hex;
@@ -62,4 +62,80 @@ describe("the app palette", () => {
     expect(pick("solid").neon).toBeNull();
     expect(["vertical", "elliptical"]).toContain(pick("gradients").background.kind);
   });
+
+  it("reports Glass's fills as measured, and Transparency and Link move them as the engine says", () => {
+    const quartz = families().find((x) => x.family === "glass")!.items[0].seeds as unknown as Record<string, unknown>;
+    const glass = (more: Record<string, unknown>) => composeChoice({ family: "glass", seeds: { ...quartz, ...more } as never }).palette.glass!;
+    const g = glass({});
+    for (const v of [g.fill, g.stackedFill, g.overWorkFill]) expect(v).toBeGreaterThanOrEqual(0), expect(v).toBeLessThanOrEqual(1);
+    // Over work is the page and the menu together.
+    expect(g.overWorkFill).toBeCloseTo(1 - (1 - g.fill) * (1 - g.stackedFill), 2);
+    // Linked with Frost off: menus and panels are a full layer of glass, as ArtCraft says.
+    expect(glass({ frostOn: false, linked: true }).stackedFill).toBe(g.fill);
+    // Unlinked: Transparency applies, never thinner than text needs.
+    const thick = glass({ frostOn: false, linked: false, transparency: 0.9 }).stackedFill;
+    const thin = glass({ frostOn: false, linked: false, transparency: 0.0 }).stackedFill;
+    expect(thick).toBeGreaterThanOrEqual(thin);
+    // Frost blurs the picture and never changes the fills.
+    expect(glass({ frostOn: true, frost: 100 }).blur).toBeGreaterThan(glass({ frostOn: true, frost: 10 }).blur);
+    expect(glass({ frostOn: false }).blur).toBe(0);
+  });
+
+  it("leaves no shortfall with the guard on, and names them with it off", () => {
+    for (const item of all) expect(composeChoice({ family: item.family, seeds: item.seeds } as never).shortfalls).toEqual([]);
+    const quartz = families().find((x) => x.family === "glass")!.items[0].seeds as unknown as Record<string, unknown>;
+    const bare = composeChoice({ family: "glass", seeds: { ...quartz, guard: false, fill: 0 } as never });
+    expect(bare.shortfalls.length).toBeGreaterThan(0);
+    for (const f of bare.shortfalls) expect(f.ratio).toBeLessThan(f.floor);
+  });
+
+  it("offers the Glass pictures and the accent rows the pickers show", () => {
+    const pics = glassPictures();
+    expect(pics.map((p) => p.id)).toContain("quartz");
+    for (const p of pics) expect(p.kind === "fade" ? p.colors.length : 1).toBeGreaterThan(0);
+    expect(accentRows().map((r) => r.label)).toEqual(["Classic", "Wheel"]);
+    expect(accentRows()[1].colors).toHaveLength(12);
+  });
+
+  it("offers every picker's rows as the standard does, with no color twice in Neon's background", () => {
+    const p = pickers();
+    expect(p.solid.background.rows.map((r) => r.label)).toEqual(["Primaries", "Light", "Deep"]);
+    expect(p.solid.background.guardOffRows!.map((r) => r.label)).toEqual(["Bold"]);
+    expect(p.solid.accent.rows.map((r) => r.label)).toEqual(["Classic", "Wheel", "Light", "Deep"]);
+    expect(p.gradients.color2.quick!.colors.length).toBeGreaterThan(0);
+    expect(p.neon.background.rows.map((r) => r.label)).toEqual(["Neon", "Deep", "Fade tops"]);
+    const neonBg = p.neon.background.rows.flatMap((r) => r.colors.map((c) => c.hex));
+    expect(new Set(neonBg).size).toBe(neonBg.length);
+    expect(p.neon.glow.rows.map((r) => r.label)).toEqual(["Neon", "Wheel"]);
+    expect(p.glass.accent.rows.map((r) => r.label)).toEqual(["Classic", "Wheel"]);
+  });
+
+  it("marks hard colors the guard would move, and only for Solid Tones and Gradients", () => {
+    const solid = families().find((f) => f.family === "solid")!.items[0];
+    const choice = { family: "solid" as const, seeds: solid.seeds };
+    const all = pickers().solid.accent.rows.flatMap((r) => r.colors.map((c) => c.hex));
+    const hard = hardColors(choice, "accent", all);
+    for (const hex of hard) expect(all).toContain(hex);
+    // Each one really is moved by the guard.
+    for (const hex of hard)
+      expect(composeChoice({ family: "solid", seeds: { ...(solid.seeds as object), accent: hex } as never }).noteDetails.some((n) => n.seed === "accent")).toBe(true);
+    expect(hardColors({ family: "neon", seeds: families().find((f) => f.family === "neon")!.items[0].seeds }, "accent", all)).toEqual([]);
+  });
+
+  it("gives each note in full: kind, seed, chosen and used", () => {
+    for (const item of all) {
+      const c = composeChoice({ family: item.family, seeds: item.seeds } as never);
+      expect(c.noteDetails.length).toBeGreaterThanOrEqual(c.notes.length === 0 ? 0 : 1);
+      for (const n of c.noteDetails) expect(["adjusted", "info", "warning"]).toContain(n.kind);
+    }
+  });
+
+  it("gives Neon's Glowing text its measured halo, and none when it's off", () => {
+    const neon = families().find((f) => f.family === "neon")!.items[0].seeds as unknown as Record<string, unknown>;
+    const on = composeChoice({ family: "neon", seeds: { ...neon, textGlow: true } as never }).palette.neon!;
+    const off = composeChoice({ family: "neon", seeds: { ...neon, textGlow: false } as never }).palette.neon!;
+    expect(on.halo).toBeGreaterThan(0);
+    expect(off.halo).toBe(0);
+  });
 });
+

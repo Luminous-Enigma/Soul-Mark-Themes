@@ -38,11 +38,26 @@ data class SoulMarkPalette(
     /** kind: solid (one color), vertical or elliptical (a fade from the top), or picture (Glass). */
     data class Background(val kind: String, val colors: List<Long>, val picture: String?, val pictureIsFade: Boolean)
 
-    /** Neon: the glow around panels (bloom 0 to ~0.22) and the faint grid (line strength 0 to ~0.14). */
-    data class Neon(val glow: Long, val bloom: Double, val grid: Double, val menuGrid: Double)
+    /**
+     * Neon: the glow around panels (bloom 0 to ~0.22), the faint grid (line strength 0 to ~0.14), the
+     * grid on menus, and Glowing text's halo at its strongest point (0 when off).
+     */
+    data class Neon(val glow: Long, val bloom: Double, val grid: Double, val menuGrid: Double, val halo: Double = 0.0)
 
-    /** Glass: the page glass laid over the picture, the blur in px, the smoke on the picture, guide lines. */
-    data class Glass(val page: Long, val blur: Double, val smoke: Long, val lines: Long)
+    /**
+     * Glass: the page glass laid over the picture, the blur in CSS px, the smoke on the picture,
+     * guide lines; and the fills as measured, 0 to 1: the page glass, menus and panels stacked on
+     * it, and glass straight over work.
+     */
+    data class Glass(
+        val page: Long,
+        val blur: Double,
+        val smoke: Long,
+        val lines: Long,
+        val fill: Double = 1.0,
+        val stackedFill: Double = 1.0,
+        val overWorkFill: Double = 1.0
+    )
 
     companion object {
         private const val HEX_RADIX = 16
@@ -91,7 +106,8 @@ data class SoulMarkPalette(
                         color(it.getString("glow")),
                         it.getDouble("bloom"),
                         it.getDouble("grid"),
-                        it.getDouble("menuGrid")
+                        it.getDouble("menuGrid"),
+                        it.optDouble("halo", 0.0)
                     )
                 },
                 glass = glass?.let {
@@ -99,7 +115,10 @@ data class SoulMarkPalette(
                         color(it.getString("page")),
                         it.getDouble("blur"),
                         color(it.getString("smoke")),
-                        color(it.getString("lines"))
+                        color(it.getString("lines")),
+                        it.optDouble("fill", 1.0),
+                        it.optDouble("stackedFill", 1.0),
+                        it.optDouble("overWorkFill", 1.0)
                     )
                 }
             )
@@ -109,13 +128,57 @@ data class SoulMarkPalette(
     }
 }
 
-/** A choice composed: its palette, the theme code to share (SM1 to SM4), and what the guard moved. */
-data class SoulMarkComposed(val palette: SoulMarkPalette, val code: String, val notes: List<String>) {
+/**
+ * A choice composed: its palette, the theme code to share (SM1 to SM4), what the guard moved, and,
+ * with the guard off, what falls short of WCAG AA.
+ */
+data class SoulMarkComposed(
+    val palette: SoulMarkPalette,
+    val code: String,
+    val notes: List<String>,
+    val shortfalls: List<Shortfall> = emptyList(),
+    val noteDetails: List<Note> = emptyList()
+) {
+    /** Measured contrast against what the WCAG AA standard asks for. */
+    data class Shortfall(val label: String, val ratio: Double, val floor: Double)
+
+    /**
+     * A note in full: kind (adjusted, info, warning), which seed, the color chosen and used, and for
+     * a moved background the nearest readable shade the other way.
+     */
+    data class Note(
+        val kind: String,
+        val seed: String,
+        val chosen: String,
+        val used: String,
+        val message: String,
+        val alternative: String?
+    )
+
     companion object {
         fun fromJson(o: JSONObject) = SoulMarkComposed(
             palette = SoulMarkPalette.fromJson(o.getJSONObject("palette")),
             code = o.getString("code"),
-            notes = o.getJSONArray("notes").let { a -> (0 until a.length()).map { a.getString(it) } }
+            notes = o.getJSONArray("notes").let { a -> (0 until a.length()).map { a.getString(it) } },
+            shortfalls = o.optJSONArray("shortfalls")?.let { a ->
+                (0 until a.length()).map { i ->
+                    val f = a.getJSONObject(i)
+                    Shortfall(f.getString("label"), f.getDouble("ratio"), f.getDouble("floor"))
+                }
+            } ?: emptyList(),
+            noteDetails = o.optJSONArray("noteDetails")?.let { a ->
+                (0 until a.length()).map { i ->
+                    val n = a.getJSONObject(i)
+                    Note(
+                        n.getString("kind"),
+                        n.getString("seed"),
+                        n.getString("chosen"),
+                        n.getString("used"),
+                        n.getString("message"),
+                        n.optString("alternative").ifEmpty { null }
+                    )
+                }
+            } ?: emptyList()
         )
     }
 }
