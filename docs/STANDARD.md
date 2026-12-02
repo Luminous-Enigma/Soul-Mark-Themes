@@ -15,8 +15,9 @@ An app may change only what its platform forces, and says so in its own docs:
 
 - Words that name an ArtCraft feature become the app's own ("Buttons like Generate" becomes that
   app's main button, or just "Buttons").
-- Glass's **3D lines** color whatever guide lines the app has; with none, the setting only travels
-  with the theme code. Hairlines everywhere are the engine's thin ink at 12% (`palette.hair`), as
+- Glass's **3D lines** color whatever guide lines the app has. An app with no guide lines leaves the
+  **Lines** control out (owner, 2 Dec 2026: a setting that does nothing doesn't belong); a pasted
+  code's Lines value still travels unchanged. Hairlines everywhere are the engine's thin ink at 12% (`palette.hair`), as
   Ensemble's (owner, 2 Dec 2026: "See how crisp it is thanks to those thin accent lines").
 - **Grid on menus** applies where the app has menus or dialogs over the page.
 
@@ -91,10 +92,14 @@ Tick every line for every family before calling an app's Soul Mark done.
 - [ ] Signature looks, each with its picture; Glass (Light, Dark); **Picture** (every starter and
       fade with a thumbnail, **Upload your own**, then **Yours**); Accent (Classic, Wheel); **Frost**
       on/off and 0 to 100; **Transparency**; **Link Transparency to Frost**; **Darkened** on/off and
-      0 to 100; **Lines** (dark only on light glass); the measured readout; Glass notes; Start again
+      0 to 100; **Lines** (dark only on light glass; only where the app has guide lines);
+      Transparency greyed out while linked with Frost off; the measured readout (under Details); Glass notes; Start again
       from Quartz.
 - [ ] Drawn for real: the picture behind every screen, Frost blurring it, Darkened's smoke, the page
       glass, panels at the stacked fill.
+- [ ] **Nothing that does nothing** (owner, 2 Dec 2026): an app's own older settings that Soul Mark
+      covers (bubble opacity, a see-through bar switch, an old background photo) are hidden while a
+      Soul Mark family is in use.
 - [ ] **Crisp lines** (owner, 2 Dec 2026, from Ensemble): 1 px hairlines at the engine's 12% ink;
       panels and cards without an outline (Neon keeps its glow line); the selected tab bold in the
       accent on an accent pill at 22%, the other tabs in the text color.
