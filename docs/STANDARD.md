@@ -15,7 +15,9 @@ An app may change only what its platform forces, and says so in its own docs:
 
 - Words that name an ArtCraft feature become the app's own ("Buttons like Generate" becomes that
   app's main button, or just "Buttons").
-- Glass's **3D lines** color whatever guide lines the app has; with none, its hairlines.
+- Glass's **3D lines** color whatever guide lines the app has; with none, the setting only travels
+  with the theme code. Hairlines everywhere are the engine's thin ink at 12% (`palette.hair`), as
+  Ensemble's (owner, 2 Dec 2026: "See how crisp it is thanks to those thin accent lines").
 - **Grid on menus** applies where the app has menus or dialogs over the page.
 
 Everything else is required. Missing a part is a gap, not a choice: list it under "Where each app
@@ -93,6 +95,9 @@ Tick every line for every family before calling an app's Soul Mark done.
       from Quartz.
 - [ ] Drawn for real: the picture behind every screen, Frost blurring it, Darkened's smoke, the page
       glass, panels at the stacked fill.
+- [ ] **Crisp lines** (owner, 2 Dec 2026, from Ensemble): 1 px hairlines at the engine's 12% ink;
+      panels and cards without an outline (Neon keeps its glow line); the selected tab bold in the
+      accent on an accent pill at 22%, the other tabs in the text color.
 - [ ] **Glass bars, the signature** (owner, 1 Dec 2026, from Ensemble, whose Glass "actually works
       properly"): the top bar and the tab bar float over the page; content scrolls underneath and shows
       through each bar, blurred. A bar is panel glass at the panels' own fill (`stackedFill`, what
@@ -109,18 +114,16 @@ Checked against the list above. Update this whenever an app's Soul Mark changes.
 |--------------------|-------------|-----------|----------|----------|------------|-----------------------------------------|
 | ArtCraft           | standard    | standard  | standard | standard | 1 Dec 2026 | The reference                           |
 | Ensemble Editor    | to audit    | to audit  | to audit | close    | 1 Dec 2026 | Glass matched ArtCraft's set on 30 Nov  |
-| VidScripter        | standard    | standard  | standard | standard | 1 Dec 2026 | 0.31.0, merged; no system color wheel   |
-| Wisdom Collections | standard    | standard  | standard | standard | 1 Dec 2026 | twentyseven #72, merged                 |
-| Watchers           | standard    | standard  | standard | standard | 1 Dec 2026 | Watchers #4, waiting on CI              |
+| VidScripter        | standard    | standard  | standard | standard | 2 Dec 2026 | 0.34.0, crisp lines; no color wheel     |
+| Wisdom Collections | standard    | standard  | standard | standard | 2 Dec 2026 | Crisp hairlines merged                  |
+| Watchers           | standard    | standard  | standard | standard | 2 Dec 2026 | Crisp hairlines: Watchers #6, in CI     |
 
 ### Known gaps
 
-- **VidScripter (0.31.0):** everything on the list except ArtCraft's system color wheel beside the hex
-  box (Android has none built in). Lines color the hairlines; Grid on menus is drawn on the bottom bar.
-  Waiting on CI and the phone check.
-- **Wisdom Collections:** everything on the list. Lines color the hairlines; Grid on menus runs through the
-  tab bar.
+- **VidScripter (0.34.0):** everything on the list except ArtCraft's system color wheel beside the hex
+  box (Android has none built in). Grid on menus is drawn on the bottom bar.
+- **Wisdom Collections:** everything on the list. Grid on menus runs through the tab bar.
 - **Watchers:** everything on the list. It has no color wheel beside the hex box, and no menu bars, so Grid on
-  menus runs inside the floating watcher panels; Lines color the hairlines; floating watchers keep the glass
+  menus runs inside the floating watcher panels; floating watchers keep the glass
   colors only, with no picture behind them.
 - **Ensemble Editor:** audit Solid Tones, Gradients and Neon line by line.
