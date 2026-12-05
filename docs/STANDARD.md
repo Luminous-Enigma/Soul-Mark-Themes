@@ -5,6 +5,11 @@ for Soul Mark. Until the owner sets a new precedent, every app's Soul Mark (a fi
 update) offers the same settings and abilities as ArtCraft's, in the same order and words. It is
 the most advanced Soul Mark there is.
 
+**Update (Luminous, 5 Dec 2026):** Ensemble Editor's version is now the standard ("we made
+Ensemble's version of Soul Mark the standard"). Its screen is `src/screens/Theme.jsx` in
+Ensemble-Editor. The checklist below still describes ArtCraft's set and is to be redone from
+Ensemble's.
+
 The reference is ArtCraft's Appearance settings (`AppearanceSection.tsx` and `theme/`, the
 `soul-mark-gradients` branch of the ArtCraft contribution). Its theme engine files are the same
 files as `soul-mark/v2/src` here (checked 1 Dec 2026: `soul-mark.ts`, `neon.ts`, `glass.ts`,
@@ -115,13 +120,14 @@ Tick every line for every family before calling an app's Soul Mark done.
 
 Checked against the list above. Update this whenever an app's Soul Mark changes.
 
-| App                | Solid Tones | Gradients | Neon     | Glass    | Checked    | Notes                                   |
-|--------------------|-------------|-----------|----------|----------|------------|-----------------------------------------|
-| ArtCraft           | standard    | standard  | standard | standard | 1 Dec 2026 | The reference                           |
-| Ensemble Editor    | to audit    | to audit  | to audit | close    | 1 Dec 2026 | Glass matched ArtCraft's set on 30 Nov  |
-| VidScripter        | standard    | standard  | standard | standard | 2 Dec 2026 | 0.34.0, crisp lines; no color wheel     |
-| Wisdom Collections | standard    | standard  | standard | standard | 2 Dec 2026 | Crisp hairlines merged                  |
-| Watchers           | standard    | standard  | standard | standard | 2 Dec 2026 | Crisp hairlines: Watchers #6, in CI     |
+| App                  | Solid Tones | Gradients | Neon     | Glass    | Checked    | Notes                                  |
+|----------------------|-------------|-----------|----------|----------|------------|----------------------------------------|
+| ArtCraft             | standard    | standard  | standard | standard | 1 Dec 2026 | The reference                          |
+| Ensemble Editor      | to audit    | to audit  | to audit | close    | 1 Dec 2026 | Glass matched ArtCraft's set on 30 Nov |
+| VidScripter          | standard    | standard  | standard | standard | 2 Dec 2026 | 0.34.0, crisp lines; no color wheel    |
+| Wisdom Collections   | standard    | standard  | standard | standard | 2 Dec 2026 | Crisp hairlines merged                 |
+| Watchers             | standard    | standard  | standard | standard | 2 Dec 2026 | Crisp hairlines: Watchers #6, in CI    |
+| Emulation Controller | Ensemble    | Ensemble  | Ensemble | Ensemble | 5 Dec 2026 | 0.2.0: Ensemble's screen; see gaps     |
 
 ### Known gaps
 
@@ -131,4 +137,10 @@ Checked against the list above. Update this whenever an app's Soul Mark changes.
 - **Watchers:** everything on the list. It has no color wheel beside the hex box, and no menu bars, so Grid on
   menus runs inside the floating watcher panels; floating watchers keep the glass
   colors only, with no picture behind them.
+- **Emulation Controller (0.2.0):** Settings > Theme is Ensemble's screen in Compose, in its words, on
+  Home and in the game's menu. Against the ArtCraft list above it lacks what Ensemble's screen also
+  leaves out: hard-to-read marks and "Below the readability line" with the guard off, note chips and
+  "Use a lighter / deeper shade", Copy on the theme code, "Start again from …", the per-family About,
+  Glass's Details readout, and Glass bars (it has no top or tab bar). The on-screen game controls keep
+  their own look.
 - **Ensemble Editor:** audit Solid Tones, Gradients and Neon line by line.
