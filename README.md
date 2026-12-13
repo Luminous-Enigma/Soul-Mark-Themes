@@ -1,7 +1,34 @@
-# Soul Mark Themes
+<p align="center">
+  <img src="visual-previews/banner.webp" alt="Soul Mark Themes: every color back in your hands, every word still readable. Previews of Solid Tones, Gradients, Neon and Glass on ArtCraft's home page." width="100%">
+</p>
 
-Most apps give you black, white or dark blue. These themes put every color back in your hands.
-Free and open for any app.
+<h1 align="center">Soul Mark Themes</h1>
+
+<p align="center">
+  <b>Most apps give you black, white or dark blue. These themes put every color back in your hands.</b><br>
+  Free and open for any app.
+</p>
+
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-7c3aed" alt="License: MIT"></a>
+  <img src="https://img.shields.io/badge/text-WCAG%20AA%2C%20tested-0f766e" alt="Every text meets WCAG AA, and tests prove it">
+  <a href="https://github.com/Luminous-Enigma/Cornerstone"><img src="https://img.shields.io/badge/agent--ready-Cornerstone-1d4ed8" alt="Agent-ready: follows Cornerstone"></a>
+  <img src="https://img.shields.io/badge/looks-54-be185d" alt="54 signature looks">
+</p>
+
+<p align="center">
+  <a href="#see-them">See them</a> ·
+  <a href="#the-themes">The themes</a> ·
+  <a href="#agent-ready">Agent-ready</a> ·
+  <a href="#license">License</a>
+</p>
+
+| 🎨 **Solid Tones**     | 🌈 **Gradients**              | ⚡ **Neon**                     | 🪟 **Glass**                          |
+| ---------------------- | ----------------------------- | ------------------------------- | ------------------------------------- |
+| 15 color pairs         | 16 flows of 2 or 3 colors     | 9 glowing looks, blueprint grid | 14 looks over any picture             |
+| Light, dark and bold   | Checked at every point        | Glow never costs contrast       | Measured over black and white behind  |
+
+---
 
 We are in the age of AI now. This puts the choice of how your software looks back in your hands: a mark, a feel, a vibe...all your own. Soul. Soul Mark Themes gives everyday users and creators alike the freedom to
 personalize the software they use, and gives developers a drop-in way to offer it. Every theme
@@ -9,11 +36,15 @@ keeps text readable, so you can be as bold as you like without losing anything.
 
 ## See them
 
+Tap a family to open its gallery.
+
+
 Eight signature looks from each theme, shown on the home page of
 [ArtCraft](https://github.com/storytold/artcraft-services), the app Soul Mark was first made for.
 Every text in every picture meets WCAG AA; the readability guard checks it, and the tests prove it.
 
-### Soul Mark: Solid Tones
+<details open>
+<summary><h3>🎨 Soul Mark: Solid Tones &nbsp;<sub>8 looks</sub></h3></summary>
 
 <table>
   <tr>
@@ -34,7 +65,10 @@ Every text in every picture meets WCAG AA; the readability guard checks it, and 
   </tr>
 </table>
 
-### Soul Mark: Gradients
+</details>
+
+<details>
+<summary><h3>🌈 Soul Mark: Gradients &nbsp;<sub>8 looks</sub></h3></summary>
 
 The gradient flows behind the page, the side menu and every panel. Text is checked at every
 point of the gradient, not just at its colors.
@@ -58,7 +92,10 @@ point of the gradient, not just at its colors.
   </tr>
 </table>
 
-### Soul Mark: Neon
+</details>
+
+<details>
+<summary><h3>⚡ Soul Mark: Neon &nbsp;<sub>8 looks and 2 switches</sub></h3></summary>
 
 The futuristic digital craftsman: neon lines and glow, with the grid of an architect's blueprint
 behind the page. The glow always stands out, and no text loses its contrast to it.
@@ -95,7 +132,10 @@ Two switches, for Neon only, and how the grid keeps out of the way of real work:
   </tr>
 </table>
 
-### Soul Mark: Glass
+</details>
+
+<details>
+<summary><h3>🪟 Soul Mark: Glass &nbsp;<sub>4 pictures, 4 settings each</sub></h3></summary>
 
 True glass over a picture, for anyone who wants to explore how far the app's design and their own
 workspace can go. Light or charcoal glass, frosted or clear, with menus and panels as see-through
@@ -154,8 +194,12 @@ it reads over any picture, your own included. Four pictures, each in four settin
   </tr>
 </table>
 
+</details>
+
 All 15 signature themes, 16 signature gradients, 9 Neon looks and 14 Glass looks are listed in
 [`soul-mark/v2/data/signatures.json`](soul-mark/v2/data/signatures.json).
+
+---
 
 ## The themes
 
@@ -173,6 +217,8 @@ Soul Mark: Solid Tones (v1) is the theme contributed to
 | Soul Mark: Patterns        | Textures and patterns behind the interface                                | Planned                  |
 
 See [`docs/ROADMAP.md`](docs/ROADMAP.md) for the order and what each one includes.
+
+---
 
 ## Agent-ready
 
@@ -207,9 +253,13 @@ bash scripts/public-gates.sh
 
 Security problems: please report them privately, as [SECURITY.md](SECURITY.md) explains.
 
+---
+
 ## License
 
 [MIT](LICENSE): use it in any app, change it, share it. Keep the copyright line.
 
 The copy of Soul Mark v1 that lives in ArtCraft is under ArtCraft's own license there; this
 repository is where Soul Mark is published openly.
+
+<p align="center"><sub>Made with care by <a href="https://github.com/Luminous-Enigma">Luminous Enigma</a> · LE Creative Works</sub></p>
