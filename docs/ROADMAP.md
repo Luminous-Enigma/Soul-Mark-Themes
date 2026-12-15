@@ -75,7 +75,8 @@ dimmed in the others, and gone behind any window that draws its own.
       changes: a near-black page (or a top-to-bottom fade), a glow color, its strength, and a grid.
 - [x] **Readability:** the glow must stand out from the page and panels (3:1); text is measured
       beside the glow's bloom and on a grid line. The guard moves the glow only in shade and turns
-      the bloom and grid down; with it off, what falls short is said. 2,352 combinations tested.
+      the bloom and grid down; with it off, what falls short is said. 3,136 combinations tested,
+      up to the brightest strength (2, added 15 Dec 2026 at the owner's ask).
 - [x] **Signature looks** from classic heads-up display colors, led by Blueprint; SM3 theme codes.
 - [x] **Agent-ready:** theme files, the CLI (`--glow`, `--strength`, `--grid`), the MCP tools and
       the schemas all take Neon.

@@ -84,9 +84,9 @@
         "strength": {
           "type": "number",
           "minimum": 0,
-          "maximum": 1,
+          "maximum": 2,
           "default": 0.6,
-          "description": "Neon only: how strong the glow and grid are."
+          "description": "Neon only: how strong the glow and grid are, 0 to 2. 1 is full; above 1 is brighter, as far as text stays readable."
         },
         "grid": {
           "type": "boolean",

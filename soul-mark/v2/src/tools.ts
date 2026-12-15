@@ -15,6 +15,7 @@ import {
   type NeonSeeds,
   neonTextMeasurements,
   neonVariables,
+  STRENGTH_MAX,
   pageTokens,
   type SoulMarkNeon,
 } from "./neon";
@@ -181,7 +182,7 @@ function neonSeedsFrom(seeds: SoulMarkSeeds, raw: Record<string, unknown>): Neon
   const neon: NeonSeeds = { ...seeds, glow: normalizeHex(raw.glow, "glow"), strength: 0.6, grid: true };
   if (raw.strength !== undefined) {
     const v = Number(raw.strength);
-    if (!Number.isFinite(v) || v < 0 || v > 1) throw new InputError("BAD_STRENGTH", "strength must be a number from 0 to 1.");
+    if (!Number.isFinite(v) || v < 0 || v > STRENGTH_MAX) throw new InputError("BAD_STRENGTH", `strength must be a number from 0 to ${STRENGTH_MAX}.`);
     neon.strength = v;
   }
   if (raw.grid !== undefined) {

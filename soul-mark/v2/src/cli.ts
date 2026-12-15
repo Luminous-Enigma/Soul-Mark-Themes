@@ -26,7 +26,7 @@ Soul Mark: Neon (a glowing outline color, with an optional fade and grid) and So
 Usage:
   soul-mark compose <background> <accent> [--color2 <hex>] [--color3 <hex>] [--shape vertical|elliptical]
                     [--tint 0-1] [--tone soft|warm|cool] [--guard off] [--name <text>] [--json]
-                    [--glow <hex> [--strength 0-1] [--grid on|off]      (Soul Mark: Neon)
+                    [--glow <hex> [--strength 0-2] [--grid on|off]      (Soul Mark: Neon)
                      [--text-glow on|off] [--menu-grid on|off]]
   soul-mark compose <accent> --glass light|dark [--picture <id>] [--frost 0-100|off]   (Soul Mark: Glass)
                     [--transparency 0-1] [--linked on|off] [--darkened 0-100|off] [--lines light|dark]

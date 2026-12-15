@@ -163,7 +163,7 @@ describe("checking", () => {
     expect(v.theme(glowOnSolid)).toBe(false);
     expect(() => parseThemeFile(glowOnSolid)).toThrow(/Only a "neon" theme/);
     expect(() => seedsFrom({ background: "#070B14", accent: "#00E5FF", strength: 0.5 })).toThrow(/only for Soul Mark: Neon/);
-    expect(() => seedsFrom({ background: "#070B14", accent: "#00E5FF", glow: "#00E5FF", strength: 2 })).toThrow(/strength/);
+    expect(() => seedsFrom({ background: "#070B14", accent: "#00E5FF", glow: "#00E5FF", strength: 2.5 })).toThrow(/strength/);
     expect(() =>
       seedsFrom({ background: "#070B14", accent: "#00E5FF", glow: "#00E5FF", color2: "#000000", color3: "#101B44" }),
     ).toThrow(/two colors/);

@@ -127,7 +127,7 @@ Two switches, for Neon only, and how the grid keeps out of the way of real work:
     <td width="50%"><img src="visual-previews/neon-grid-on-menus.webp" alt="ArtCraft in Neon: Grid on menus switch"><br><b>Grid on menus switch</b><br>The grid runs through menus, submenus and the theme picker.</td>
   </tr>
   <tr>
-    <td width="50%"><img src="visual-previews/neon-edit-3d.webp" alt="ArtCraft in Neon: In a 3D editor"><br><b>In a 3D editor</b><br>Editors with their own grid get no page grid, so nothing gets in the way.</td>
+    <td width="50%"><img src="visual-previews/neon-edit-3d.webp" alt="ArtCraft in Neon: In a 3D editor"><br><b>In a 3D editor</b><br>The fade shows behind the scene, and the 3D floor's own grid takes the neon color. No page grid on top, so nothing gets in the way.</td>
     <td width="50%"><img src="visual-previews/neon-video-editor.webp" alt="ArtCraft in Neon: In the video editor"><br><b>In the video editor</b><br>The grid is dimmed, and gone behind any window that draws its own.</td>
   </tr>
 </table>

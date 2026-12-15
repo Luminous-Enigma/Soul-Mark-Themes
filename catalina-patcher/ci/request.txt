@@ -1,3 +1,3 @@
 artcraft-v0.41.1
 soul-mark
-run 7: Glass on the desktop: one page layer, workspaces from the tab store, Transparency slider flipped
+run 12: Neon in the 3D editor matches the other Neon pages (fade shows through, neon floor grid), and glow strength up to 200% (approved by the owner as build 12)
