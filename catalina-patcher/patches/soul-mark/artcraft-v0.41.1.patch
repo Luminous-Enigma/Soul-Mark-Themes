@@ -10387,10 +10387,10 @@ index b7ea9ed..69713e0 100644
 +export { startTheming } from './lib/soul-mark/theme-store';
 +export { setAppWorkspace } from './lib/soul-mark/workspace';
 diff --git a/frontend/libs/components/settings-modal/src/lib/panes/AppearanceSettingsPane.tsx b/frontend/libs/components/settings-modal/src/lib/panes/AppearanceSettingsPane.tsx
-index e2547b0..b62a5fe 100644
+index e2547b0..8aad1b1 100644
 --- a/frontend/libs/components/settings-modal/src/lib/panes/AppearanceSettingsPane.tsx
 +++ b/frontend/libs/components/settings-modal/src/lib/panes/AppearanceSettingsPane.tsx
-@@ -1,121 +1,1767 @@
+@@ -1,109 +1,590 @@
 -import { CheckIcon } from "lucide-react";
 -import { twMerge } from "tailwind-merge";
 -import { Label } from "@storyteller/ui-label";
@@ -11071,15 +11071,21 @@ index e2547b0..b62a5fe 100644
 +                <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-white/60">
 +                  3 colors
 +                </span>
-+              )}
-+            </button>
-+          );
-+        })}
-+      </div>
-+    </div>
-+  );
+               )}
+             </button>
+           );
+@@ -111,11 +592,1187 @@ export const AppearanceSettingsPane = () => {
+       </div>
+     </div>
+   );
+-};
 +}
-+
+ 
+-const Swatch = ({ background }: { background: string }) => (
+-  <div
+-    className="h-8 w-8 shrink-0 border border-base-fg/20"
+-    style={{ background }}
+-  />
 +/** Why Soul Mark exists, in a few words, at the very bottom of the panel. */
 +function AboutSoulMark() {
 +  return (
@@ -11141,7 +11147,7 @@ index e2547b0..b62a5fe 100644
 +              className={twMerge(
 +                "flex items-center gap-2 rounded-[3px] border border-white/15 py-1.5 pl-1.5 pr-3 text-xs text-white/80 transition-colors hover:bg-white/10",
 +                on && "border-primary bg-white/10 text-white",
-               )}
++              )}
 +            >
 +              <span
 +                aria-hidden
@@ -11154,13 +11160,12 @@ index e2547b0..b62a5fe 100644
 +                />
 +              </span>
 +              {t.name}
-             </button>
-           );
-         })}
-       </div>
-     </div>
-   );
--};
++            </button>
++          );
++        })}
++      </div>
++    </div>
++  );
 +}
 +
 +function ColorField({
@@ -11493,7 +11498,9 @@ index e2547b0..b62a5fe 100644
 +        : encodeSeeds(seeds as SoulMarkSeeds);
 +  const setGlassSeeds = useThemeStore((s) => s.setGlassSeeds);
 +  const [pasted, setPasted] = useState("");
-+  const [copied, setCopied] = useState(false);
++  const [copyState, setCopyState] = useState<"idle" | "copied" | "failed">(
++    "idle",
++  );
 +  const setNeonSeeds = useThemeStore((s) => s.setNeonSeeds);
 +  const decoded = pasted ? decodeSeeds(pasted) : null;
 +  const decodedNeon = pasted ? decodeNeon(pasted) : null;
@@ -11506,25 +11513,34 @@ index e2547b0..b62a5fe 100644
 +        hint="Share your Soul Mark, or paste someone else's."
 +      />
 +      <div className="flex items-center gap-2">
-+        <code className="flex h-8 items-center border border-white/15 bg-ui-sunken px-2 font-mono text-xs text-white">
++        <code className="flex h-8 items-center border border-white/15 bg-ui-sunken px-2 font-mono text-xs text-white select-all">
 +          {code}
 +        </code>
 +        <button
 +          type="button"
-+          onClick={() => {
-+            navigator.clipboard?.writeText(code).then(() => {
-+              setCopied(true);
-+              setTimeout(() => setCopied(false), 1500);
-+            });
++          onClick={async () => {
++            // The clipboard can be missing or refused; say so instead of doing
++            // nothing, and leave the code selectable to copy by hand.
++            try {
++              await navigator.clipboard.writeText(code);
++              setCopyState("copied");
++            } catch {
++              setCopyState("failed");
++            }
++            setTimeout(() => setCopyState("idle"), 2500);
 +          }}
 +          className="flex h-8 items-center gap-1.5 border border-white/15 px-2.5 text-xs text-white/70 hover:bg-white/[0.06]"
 +        >
-+          {copied ? (
++          {copyState === "copied" ? (
 +            <CheckIcon className="h-3.5 w-3.5" />
 +          ) : (
 +            <CopyIcon className="h-3.5 w-3.5" />
 +          )}
-+          {copied ? "Copied" : "Copy"}
++          {copyState === "copied"
++            ? "Copied"
++            : copyState === "failed"
++              ? "Couldn't copy"
++              : "Copy"}
 +        </button>
 +      </div>
 +      <div className="flex items-center gap-2">
@@ -11610,12 +11626,7 @@ index e2547b0..b62a5fe 100644
 +const NEON_DEEP_BACKGROUNDS: [string, Hex][] = DEEP_BACKGROUNDS.filter(
 +  ([, hex]) => !NEON_BACKGROUNDS.some(([, n]) => n === hex),
 +);
- 
--const Swatch = ({ background }: { background: string }) => (
--  <div
--    className="h-8 w-8 shrink-0 border border-base-fg/20"
--    style={{ background }}
--  />
++
 +/** The fades' top colors that aren't already in the rows above. */
 +const NEON_FADE_TOPS: [string, Hex][] = NEON_FADES.map(
 +  ([name, top]): [string, Hex] => [name, top],
