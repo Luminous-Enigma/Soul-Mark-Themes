@@ -4,6 +4,12 @@ Soul Mark v2's core. Versions follow semantic versioning (breaking.feature.fix).
 
 ## Unreleased
 
+- Neon goes brighter: strength now runs from 0 to 2 (CLI `--strength 0-2`, MCP, schema, SM3
+  codes up to 200). Up to 1 nothing changes, so every look and code stays as it was. Above 1 the
+  glow and grid grow up to double, and captions are drawn stronger to make room, as the menu
+  grid does; the guard still turns the glow down wherever text wouldn't read. The readability
+  sweep now covers strength 2 (3,136 combinations).
+
 - Renamed so no Soul Mark look shares a name with ArtCraft's own themes (ArtCraft has Aurora and
   Sunset): the signature gradient Aurora is now **Borealis** (same colors, so its SM2 code is
   unchanged), and Glass's Aurora picture and look are now **Polar lights** (the picture's id stays

@@ -40,7 +40,7 @@ const seedsInput = {
   glow: hex
     .optional()
     .describe("Makes it a Soul Mark: Neon theme: the glowing outline color on panels and buttons, as in a heads-up display."),
-  strength: z.number().min(0).max(1).optional().describe("Neon only: how strong the glow and grid are, 0 to 1. Default 0.6."),
+  strength: z.number().min(0).max(2).optional().describe("Neon only: how strong the glow and grid are, 0 to 2 (1 is full; above 1 is brighter, as far as text stays readable). Default 0.6."),
   grid: z.boolean().optional().describe("Neon only: a faint grid behind the page. Default true."),
   textGlow: z
     .boolean()
@@ -95,7 +95,7 @@ const checkOutput = {
       menuGrid: z.number().optional(),
     })
     .optional()
-    .describe("Soul Mark: Neon only: the glow color as used, its bloom and grid strengths as used (0 to 1), and glowing text and the menu grid when on."),
+    .describe("Soul Mark: Neon only: the glow color as used, its bloom and grid strengths as used (0 to 2), and glowing text and the menu grid when on."),
   glass: z
     .object({
       kind: z.enum(["light", "dark"]),

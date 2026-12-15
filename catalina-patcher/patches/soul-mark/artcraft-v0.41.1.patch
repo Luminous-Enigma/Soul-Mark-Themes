@@ -10387,7 +10387,7 @@ index b7ea9ed..69713e0 100644
 +export { startTheming } from './lib/soul-mark/theme-store';
 +export { setAppWorkspace } from './lib/soul-mark/workspace';
 diff --git a/frontend/libs/components/settings-modal/src/lib/panes/AppearanceSettingsPane.tsx b/frontend/libs/components/settings-modal/src/lib/panes/AppearanceSettingsPane.tsx
-index e2547b0..d1fb280 100644
+index e2547b0..b62a5fe 100644
 --- a/frontend/libs/components/settings-modal/src/lib/panes/AppearanceSettingsPane.tsx
 +++ b/frontend/libs/components/settings-modal/src/lib/panes/AppearanceSettingsPane.tsx
 @@ -1,121 +1,1767 @@
@@ -11723,14 +11723,14 @@ index e2547b0..d1fb280 100644
 +      <div className="flex flex-col gap-2">
 +        <Label
 +          title="Glow strength"
-+          hint="How far the glow blooms around panels and buttons, and how bright the grid is."
++          hint="How far the glow blooms around panels and buttons, and how bright the grid is. Past the middle it goes brighter than full, as far as text stays readable."
 +        />
 +        <div className="flex items-center gap-3">
 +          <span className="text-xs text-white/60">A line</span>
 +          <input
 +            type="range"
 +            min={0}
-+            max={100}
++            max={200}
 +            value={Math.round(seeds.strength * 100)}
 +            onChange={(e) =>
 +              setSeeds({ strength: Number(e.target.value) / 100 })
@@ -11738,7 +11738,7 @@ index e2547b0..d1fb280 100644
 +            aria-label="Glow strength"
 +            className="flex-1 accent-primary"
 +          />
-+          <span className="text-xs text-white/60">Bright</span>
++          <span className="text-xs text-white/60">Brightest</span>
 +        </div>
 +      </div>
 +      <div className="flex items-start justify-between gap-4">
@@ -12427,10 +12427,10 @@ index 0000000..27f2b8a
 +}
 diff --git a/frontend/libs/components/settings-modal/src/lib/soul-mark/glass-adapter.ts b/frontend/libs/components/settings-modal/src/lib/soul-mark/glass-adapter.ts
 new file mode 100644
-index 0000000..3918c05
+index 0000000..856e5bf
 --- /dev/null
 +++ b/frontend/libs/components/settings-modal/src/lib/soul-mark/glass-adapter.ts
-@@ -0,0 +1,250 @@
+@@ -0,0 +1,259 @@
 +import { contrastRatio, type Hex, mix } from "./contrast";
 +import { type SoulMarkGlass, glassVariables } from "./glass";
 +import { GLASS_PICTURES } from "./glass-presets";
@@ -12524,7 +12524,9 @@ index 0000000..3918c05
 +  }
 +}
 +
-+function setSceneLines(color: string | null) {
++/** The 3D editor's guide-line color (its floor grid and camera), or null for its own white. Glass
++ * sets it for dark lines; Neon sets it to the glow, so the 3D floor glows like the page grid. */
++export function setSceneLines(color: string | null) {
 +  const root = document.documentElement;
 +  const want = color ?? undefined;
 +  if (root.dataset.sceneLines === want) return;
@@ -12659,20 +12661,21 @@ index 0000000..3918c05
 +
 +/**
 + * 3D: while Glass is on, the scene's own background is cleared to see-through, so the grid, floor
-+ * lines and objects keep their full strength over the glass behind them. WebGL contexts are asked
-+ * for an alpha channel, and clears are made transparent on /edit-3d only while Glass is on.
++ * lines and objects keep their full strength over the glass behind them. Neon does the same, so its
++ * page and fade show behind the 3D floor as on every other page. WebGL contexts are asked for an
++ * alpha channel, and clears are made transparent on /edit-3d only while Glass or Neon is on.
 + */
 +if (typeof window !== "undefined") {
 +  const getContext = HTMLCanvasElement.prototype.getContext;
 +  HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, type: string, attrs?: unknown) {
-+    // Only while Glass is on: every other theme's canvases are created exactly as before.
-+    const webgl = (type === "webgl" || type === "webgl2") && document.documentElement.hasAttribute("data-glass");
++    // Only while Glass or Neon is on: every other theme's canvases are created exactly as before.
++    const webgl = (type === "webgl" || type === "webgl2") && seeThroughTheme();
 +    const ctx = (getContext as (t: string, a?: unknown) => unknown).call(this, type, webgl ? { ...(attrs as object), alpha: true, premultipliedAlpha: true } : attrs);
 +    if (webgl && ctx && !(ctx as { __glassClear?: boolean }).__glassClear) {
 +      const gl = ctx as WebGLRenderingContext & { __glassClear?: boolean };
 +      const clearColor = gl.clearColor.bind(gl);
 +      gl.clearColor = (r, g, b, a) => {
-+        const see = document.documentElement.hasAttribute("data-glass") && workspacePath().startsWith("/edit-3d");
++        const see = seeThroughTheme() && workspacePath().startsWith("/edit-3d");
 +        return see ? clearColor(0, 0, 0, 0) : clearColor(r, g, b, a);
 +      };
 +      gl.__glassClear = true;
@@ -12681,6 +12684,12 @@ index 0000000..3918c05
 +  } as typeof HTMLCanvasElement.prototype.getContext;
 +}
 +
++
++/** Glass and Neon both show the page behind the 3D scene (Neon: its fade, as on every other page). */
++function seeThroughTheme(): boolean {
++  const root = document.documentElement;
++  return root.hasAttribute("data-glass") || root.hasAttribute("data-neon");
++}
 diff --git a/frontend/libs/components/settings-modal/src/lib/soul-mark/glass-presets.ts b/frontend/libs/components/settings-modal/src/lib/soul-mark/glass-presets.ts
 new file mode 100644
 index 0000000..2a679ca
@@ -13402,10 +13411,10 @@ index 0000000..c9ebebc
 +}
 diff --git a/frontend/libs/components/settings-modal/src/lib/soul-mark/neon.ts b/frontend/libs/components/settings-modal/src/lib/soul-mark/neon.ts
 new file mode 100644
-index 0000000..9e233da
+index 0000000..89c3308
 --- /dev/null
 +++ b/frontend/libs/components/settings-modal/src/lib/soul-mark/neon.ts
-@@ -0,0 +1,398 @@
+@@ -0,0 +1,430 @@
 +// Soul Mark: Neon. For the futuristic digital craftsman: the grid of the people who build things
 +// (blueprints, drafting tables, a 3D workspace) and the neon of cyberpunk and a sci-fi engineer's
 +// holographic workshop. A near-black page, a
@@ -13444,6 +13453,12 @@ index 0000000..9e233da
 +export const BLOOM_MAX = 0.22;
 +/** How much of the glow color a grid line is at full strength. */
 +export const GRID_MAX = 0.14;
++/**
++ * The strongest strength: 1 is the full glow and grid as they always were; above 1, up to this,
++ * they go brighter (the owner's ask, 15 Dec 2026). The guard still turns them down wherever
++ * text would stop reading, so a higher strength never costs readability.
++ */
++export const STRENGTH_MAX = 2;
 +/** The steps the guard takes when it turns the bloom or the grid down. */
 +const TURN_DOWN_STEP = 0.05;
 +/** Glowing text, guard on: how far text is tinted toward the glow, and the strongest halo tried. */
@@ -13455,7 +13470,7 @@ index 0000000..9e233da
 +export interface NeonSeeds extends SoulMarkSeeds {
 +  /** The neon color: outlines, the bloom around panels and buttons, and the grid. */
 +  glow: Hex;
-+  /** How strong the bloom and grid are, 0 (a plain line) to 1. Default 0.6. */
++  /** How strong the bloom and grid are, 0 (a plain line) to 2 (brightest; 1 is full). Default 0.6. */
 +  strength: number;
 +  /** A faint grid behind the page, like a blueprint or a 3D workspace. */
 +  grid: boolean;
@@ -13511,7 +13526,7 @@ index 0000000..9e233da
 +  const base = sanitizeSeeds({ ...NEON_STARTER, ...(raw as object) });
 +  const { color3: _c3, shape: _shape, ...rest } = base;
 +  const strength =
-+    typeof r.strength === "number" && Number.isFinite(r.strength) ? Math.min(1, Math.max(0, r.strength)) : NEON_STARTER.strength;
++    typeof r.strength === "number" && Number.isFinite(r.strength) ? Math.min(STRENGTH_MAX, Math.max(0, r.strength)) : NEON_STARTER.strength;
 +  return {
 +    ...rest,
 +    // A Neon fade runs top to bottom with two colors, like a blueprint.
@@ -13553,9 +13568,14 @@ index 0000000..9e233da
 +    shortfalls.push({ label: "Neon outlines", ratio: worstOutline(glow), floor: NON_TEXT });
 +  }
 +
-+  // 2. The bloom tints the page beside panels and buttons; text there must still read.
++  // 2. The bloom tints the page beside panels and buttons; text there must still read. Up to full
++  // strength (1) captions stay as the base theme drew them. Above it, captions may be drawn stronger
++  // (down to MIN_TEXT_FADE) to make room for the brighter glow, as the menu grid does.
++  const baseFade = Math.min(...pages.map((p) => p.textFade));
++  const clearsAt = (s: number, max: number) =>
++    textClears(pages, glow, s * max, s > 1 + 1e-9 ? MIN_TEXT_FADE : baseFade);
 +  const wantBloom = seeds.strength;
-+  const bloom = fit(wantBloom, (s) => textClears(pages, glow, s * BLOOM_MAX), seeds.guard);
++  const bloom = fit(wantBloom, (s) => clearsAt(s, BLOOM_MAX), seeds.guard);
 +  if (bloom.used < wantBloom) {
 +    notes.push({
 +      kind: "adjusted",
@@ -13571,7 +13591,7 @@ index 0000000..9e233da
 +
 +  // 3. The grid runs behind text; text on a grid line must still read.
 +  const wantGrid = seeds.grid ? seeds.strength : 0;
-+  const grid = fit(wantGrid, (s) => textClears(pages, glow, s * GRID_MAX), seeds.guard);
++  const grid = fit(wantGrid, (s) => clearsAt(s, GRID_MAX), seeds.guard);
 +  if (grid.used < wantGrid) {
 +    notes.push({
 +      kind: "adjusted",
@@ -13585,8 +13605,19 @@ index 0000000..9e233da
 +    shortfalls.push({ label: "Text over the grid", ...worstText(pages, glow, wantGrid * GRID_MAX) });
 +  }
 +
++  // 3b. Above full strength: the captions as strong as the brighter glow and grid need, no stronger.
++  let pageFade = baseFade;
++  if (seeds.guard && (bloom.used > 1 + 1e-9 || grid.used > 1 + 1e-9)) {
++    const ok = (f: number) => textClears(pages, glow, bloom.used * BLOOM_MAX, f) && textClears(pages, glow, grid.used * GRID_MAX, f);
++    if (!ok(baseFade)) {
++      let lo = MIN_TEXT_FADE, hi = baseFade; // ok(lo), !ok(hi)
++      while (hi - lo > 0.005) { const mid = (lo + hi) / 2; if (ok(mid)) lo = mid; else hi = mid; }
++      pageFade = Math.floor(lo * 1000) / 1000;
++    }
++  }
++
 +  // 4. Glowing text and the grid on menus, measured together with everything they sit on.
-+  const extras = composeGlowingText(seeds, mark, pages, glow, bloom.used, grid.used, notes, shortfalls);
++  const extras = composeGlowingText(seeds, mark, pages, glow, bloom.used, grid.used, notes, shortfalls, pageFade);
 +
 +  return { seeds, mark, glow, bloom: bloom.used, grid: grid.used, ...extras, notes, shortfalls };
 +}
@@ -13608,11 +13639,20 @@ index 0000000..9e233da
 +  grid: number,
 +  notes: NeonNote[],
 +  shortfalls: Shortfall[],
++  pageFade: number,
 +): Pick<SoulMarkNeon, "text" | "menuGrid" | "textFade"> {
 +  const wantMenu = seeds.menuGrid && grid > 0 ? grid * GRID_MAX : 0;
-+  if (!seeds.textGlow && wantMenu === 0) return { text: null, menuGrid: 0, textFade: null };
++  const themeFade = Math.min(...pages.map((p) => p.textFade));
++  const strongerCaptions = () => {
++    if (pageFade >= themeFade - 1e-9) return null;
++    notes.push({ kind: "adjusted", seed: "text", chosen: pct(themeFade), used: pct(pageFade),
++      message: "Captions and hints drawn stronger to make room for the brighter glow and grid, so they stay readable." });
++    return pageFade;
++  };
++  if (!seeds.textGlow && wantMenu === 0) return { text: null, menuGrid: 0, textFade: strongerCaptions() };
 +  const under = Math.max(bloom * BLOOM_MAX, grid * GRID_MAX);
-+  const baseFade = Math.min(...pages.map((p) => p.textFade));
++  // Captions start where the brighter glow and grid left them (the theme's own below full strength).
++  const baseFade = pageFade;
 +  // Filled buttons keep their own labels, untinted and without a halo (apps leave them out of the
 +  // glow), so they aren't part of this measurement.
 +  const ok = (o: GlowParts) => glowMeasurements(pages, glow, under, o).every((m) => m.ratio >= m.floor - 1e-9);
@@ -13663,11 +13703,11 @@ index 0000000..9e233da
 +    }
 +  }
 +  const fade = fadeFor(parts) ?? baseFade;
-+  if (fade < baseFade - 1e-9) {
-+    notes.push({ kind: "adjusted", seed: "text", chosen: pct(baseFade), used: pct(fade),
++  if (fade < themeFade - 1e-9) {
++    notes.push({ kind: "adjusted", seed: "text", chosen: pct(themeFade), used: pct(fade),
 +      message: "Captions and hints drawn stronger to make room for the glowing text and grid, so they stay readable." });
 +  }
-+  return { text, menuGrid: menu, textFade: fade < baseFade - 1e-9 ? fade : null };
++  return { text, menuGrid: menu, textFade: fade < themeFade - 1e-9 ? fade : null };
 +}
 +
 +interface GlowParts {
@@ -13737,7 +13777,7 @@ index 0000000..9e233da
 +}
 +
 +/**
-+ * A short code for sharing: SM3-<background>-<fade color or x>-<accent>-<glow>-<strength 0-100>-
++ * A short code for sharing: SM3-<background>-<fade color or x>-<accent>-<glow>-<strength 0-200>-
 + * <g|n for grid>-<tint 0-100>-<tone>, then -t for glowing text and -m for the grid on menus when
 + * they're on, and -open on the end when the guard is off.
 + */
@@ -13783,8 +13823,9 @@ index 0000000..9e233da
 +  });
 +}
 +
-+function textClears(pages: SoulMarkTokens[], glow: Hex, amount: number): boolean {
-+  return neonTextMeasurements(pages, glow, amount).every((m) => m.ratio >= m.floor - 1e-9);
++function textClears(pages: SoulMarkTokens[], glow: Hex, amount: number, fade?: number): boolean {
++  const at = fade === undefined ? pages : pages.map((t) => ({ ...t, textFade: Math.min(t.textFade, fade) }));
++  return neonTextMeasurements(at, glow, amount).every((m) => m.ratio >= m.floor - 1e-9);
 +}
 +
 +function worstText(pages: SoulMarkTokens[], glow: Hex, amount: number): { ratio: number; floor: number } {
@@ -15254,10 +15295,10 @@ index 0000000..d7f93be
 +}
 diff --git a/frontend/libs/components/settings-modal/src/lib/soul-mark/theme-store.ts b/frontend/libs/components/settings-modal/src/lib/soul-mark/theme-store.ts
 new file mode 100644
-index 0000000..6755118
+index 0000000..fa92f7e
 --- /dev/null
 +++ b/frontend/libs/components/settings-modal/src/lib/soul-mark/theme-store.ts
-@@ -0,0 +1,336 @@
+@@ -0,0 +1,337 @@
 +import { create } from "zustand";
 +import { persist } from "zustand/middleware";
 +import { type Hex, rgbTriplet } from "./contrast";
@@ -15276,7 +15317,7 @@ index 0000000..6755118
 +  sanitizeGlassSeeds,
 +  type SoulMarkGlass,
 +} from "./glass";
-+import { applyGlass, clearGlass } from "./glass-adapter";
++import { applyGlass, clearGlass, setSceneLines } from "./glass-adapter";
 +import { GRADIENT_STARTER } from "./presets";
 +import {
 +  composeSoulMark,
@@ -15577,6 +15618,7 @@ index 0000000..6755118
 +  if (neon.text) root.dataset.neonText = "on";
 +  if (neon.menuGrid > 0) root.dataset.neonMenuGrid = "on";
 +  if (neon.mark.gradient) root.dataset.gradient = neon.mark.gradient.shape;
++  setSceneLines(neon.glow);
 +  const vars = { ...cssVariables(neon.mark), ...neonVariables(neon) };
 +  for (const [name, value] of Object.entries(vars)) {
 +    root.style.setProperty(name, value);
