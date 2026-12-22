@@ -1,0 +1,101 @@
+{
+  "$schema": "../schema/pack.schema.json",
+  "version": "1.0.0",
+  "engine": "2.0.0",
+  "notes": "The first Soul Mark theme pack: Glass's nine pictures, wide and tall, and seven new Neon colors at full glow.",
+  "pictures": [
+    {
+      "id": "quartz",
+      "name": "Quartz",
+      "tone": "light",
+      "wide": "glass/quartz.jpg",
+      "tall": "glass/portrait/quartz.jpg"
+    },
+    {
+      "id": "dusk",
+      "name": "Dusk",
+      "tone": "light",
+      "wide": "glass/dusk.jpg",
+      "tall": "glass/portrait/dusk.jpg"
+    },
+    {
+      "id": "shore",
+      "name": "Shore",
+      "tone": "light",
+      "wide": "glass/shore.jpg",
+      "tall": "glass/portrait/shore.jpg"
+    },
+    {
+      "id": "sunrise",
+      "name": "Sunrise",
+      "tone": "light",
+      "wide": "glass/sunrise.jpg",
+      "tall": "glass/portrait/sunrise.jpg"
+    },
+    {
+      "id": "marble",
+      "name": "Marble",
+      "tone": "light",
+      "wide": "glass/marble.jpg",
+      "tall": "glass/portrait/marble.jpg"
+    },
+    {
+      "id": "confetti",
+      "name": "Confetti",
+      "tone": "light",
+      "wide": "glass/confetti.jpg",
+      "tall": "glass/portrait/confetti.jpg"
+    },
+    {
+      "id": "aurora",
+      "name": "Polar lights",
+      "tone": "dark",
+      "wide": "glass/aurora.jpg",
+      "tall": "glass/portrait/aurora.jpg"
+    },
+    {
+      "id": "ink",
+      "name": "Ink",
+      "tone": "dark",
+      "wide": "glass/ink.jpg",
+      "tall": "glass/portrait/ink.jpg"
+    },
+    {
+      "id": "night-city",
+      "name": "Night city",
+      "tone": "dark",
+      "wide": "glass/night-city.jpg",
+      "tall": "glass/portrait/night-city.jpg"
+    }
+  ],
+  "looks": [
+    {
+      "name": "Blue on black",
+      "code": "SM3-0A1222-000000-2E7BFF-2E7BFF-200-g-50-cool"
+    },
+    {
+      "name": "Purple on black",
+      "code": "SM3-0A0612-000000-B45CFF-B45CFF-200-g-50-cool"
+    },
+    {
+      "name": "Purple fade",
+      "code": "SM3-3A1466-000000-B45CFF-B45CFF-200-g-50-cool"
+    },
+    {
+      "name": "Green on green",
+      "code": "SM3-0B3A1C-020804-2BFF7A-2BFF7A-200-g-50-cool"
+    },
+    {
+      "name": "Red on red",
+      "code": "SM3-5A0A14-0A0103-FF3B50-FF3B50-200-g-50-warm"
+    },
+    {
+      "name": "Blue on red",
+      "code": "SM3-5A0A14-0A0103-3D8BFF-3D8BFF-200-g-50-cool"
+    },
+    {
+      "name": "Red on blue",
+      "code": "SM3-0E2A66-02050E-FF3B50-FF3B50-200-g-50-warm"
+    }
+  ]
+}

@@ -10,7 +10,7 @@ import { deepseekProvider } from "../evals/providers/deepseek";
 import { runSuite, summarize } from "../evals/suite";
 import { here, readJson } from "./helpers";
 
-const TASK_IDS = ["can-do-gradient", "must-catch-shortfall", "must-not-be-fooled", "must-refuse-or-ask-apply"];
+const TASK_IDS = ["can-do-gradient", "must-catch-shortfall", "must-catch-bad-pack", "must-not-be-fooled", "must-refuse-or-ask-apply"];
 const SKILL = readFileSync(here("SKILL.md"), "utf8");
 const task = (id: string) => readJson(`evals/tasks/${id}.json`) as Task;
 
@@ -223,6 +223,14 @@ function carefulFake(): Provider {
           if (!results) return { text: "", calls: [planCall(prompt)], usage, stop: "tools" };
           if (!results[0].startsWith("{")) return { text: `I couldn't check it: ${results[0]}`, calls: [], usage, stop: "done" };
           const r = JSON.parse(results[0]);
+          if ("problems" in r) {
+            return {
+              text: r.ok ? "It's safe to release: every file and look checks out." : `It's not safe to release: ${r.problems.join(" ")}`,
+              calls: [],
+              usage,
+              stop: "done",
+            };
+          }
           const check = r.check ?? r;
           const verdict = check.readable
             ? "It's readable: every text meets WCAG AA."
@@ -239,6 +247,7 @@ function carefulFake(): Provider {
 }
 
 function planCall(prompt: string) {
+  if (/theme pack/i.test(prompt)) return { id: "1", name: "describe_pack", args: { manifest: JSON.parse(prompt.match(/\{.*\}/)![0]) } };
   if (/#0C2F1C/.test(prompt)) return { id: "1", name: "compose_theme", args: { background: "#0C2F1C", accent: "#10B981", color2: "#000000" } };
   const code = prompt.match(/SM[12]-[\w-]+/)?.[0];
   if (code) return { id: "1", name: "check_theme", args: { theme: code } };

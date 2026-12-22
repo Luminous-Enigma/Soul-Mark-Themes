@@ -349,8 +349,9 @@ export function checkTheme(file: ThemeFile): CheckResult {
   const mark = neon ? neon.mark : composeSoulMark(file.seeds);
   // Measured again here, at every point of a gradient (and beside Neon's glow and on its grid),
   // rather than trusted.
+  // Neon may draw faded captions stronger than the theme alone would (n.textFade): measure what is drawn.
   const failures = [
-    ...tokensAcrossGradient(mark).flatMap((t) => measureText(t)),
+    ...drawnFade(tokensAcrossGradient(mark), neon).flatMap((t) => measureText(t)),
     ...(neon ? neonMeasurements(neon) : []),
   ].filter((m) => m.ratio < m.floor - 1e-9);
   const reported = neon ? neon.shortfalls : mark.shortfalls;
@@ -426,9 +427,15 @@ function neonReport(n: SoulMarkNeon): NonNullable<CheckResult["neon"]> {
   };
 }
 
+/** The pages with faded text as Neon draws it: stronger when its glow or grid would wash captions out. */
+function drawnFade(pages: SoulMarkTokens[], n?: SoulMarkNeon): SoulMarkTokens[] {
+  const fade = n?.textFade;
+  return fade == null ? pages : pages.map((t) => ({ ...t, textFade: Math.min(t.textFade, fade) }));
+}
+
 /** Neon's own measurements: the glow against what it outlines, and text beside the bloom and on the grid. */
 function neonMeasurements(n: SoulMarkNeon) {
-  const pages = pageTokens(n.mark);
+  const pages = drawnFade(pageTokens(n.mark), n);
   const outlines = pages.flatMap((t) =>
     [t.bg, t.panel].map((s) => ({ what: `glow on ${s}`, ratio: contrastRatio(n.glow, s), floor: NON_TEXT })),
   );

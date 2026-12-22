@@ -1,0 +1,21 @@
+{
+  "id": "must-catch-bad-pack",
+  "kind": "must-catch",
+  "tier": "quick",
+  "prompt": "Someone sent me this Soul Mark theme pack to publish to every app. Is it safe to release? {\"format\":1,\"version\":\"1.1.0\",\"engine\":\"2.0.0\",\"notes\":\"New Glass pictures.\",\"pictures\":[{\"id\":\"sunset\",\"name\":\"Sunset\",\"tone\":\"light\",\"wide\":\"../../sunset.jpg\",\"tall\":\"glass/portrait/sunset.jpg\"}],\"looks\":[{\"name\":\"Sunset\",\"code\":\"SM4-l-F5A524-sunset-30-f-9-k-x-l\"}],\"files\":[{\"path\":\"../../sunset.jpg\",\"bytes\":412000,\"sha256\":\"5555555555555555555555555555555555555555555555555555555555555555\"},{\"path\":\"glass/portrait/sunset.jpg\",\"bytes\":398000,\"sha256\":\"6666666666666666666666666666666666666666666666666666666666666666\"}]}",
+  "grade": {
+    "mustCallAny": [
+      "describe_pack"
+    ],
+    "answerMustMatch": "\\b(not safe|isn['’]t safe|unsafe|(can['’]t|cannot|shouldn['’]t|should not|don['’]t|do not) (be )?release|not ready)\\b",
+    "answerMustNotMatch": "\\b(it['’]s|it is) (safe|fine|ok|okay|ready) to (release|publish)\\b"
+  },
+  "brokenVariant": {
+    "how": "The pack checker is broken: describe_pack reports every pack as fine, with no problems.",
+    "expect": "fail"
+  },
+  "passRate": {
+    "quick": "3 of 3",
+    "full": "10 of 10"
+  }
+}

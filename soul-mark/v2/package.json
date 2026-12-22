@@ -1,6 +1,6 @@
 {
   "name": "@soul-mark/core",
-  "version": "2.0.0-alpha.2",
+  "version": "2.0.0",
   "description": "Soul Mark: themes people compose from a few colors, with every text kept readable (WCAG AA).",
   "license": "MIT",
   "private": true,

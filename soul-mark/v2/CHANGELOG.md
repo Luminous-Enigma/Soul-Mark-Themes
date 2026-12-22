@@ -3,6 +3,31 @@
 Soul Mark v2's core. Versions follow semantic versioning (breaking.feature.fix).
 
 
+## 2.0.0 (22 Dec 2026): theme packs and engine releases
+
+The first engine published as a release (`engine-v2.0.0`), with the first theme pack (`pack-v1.0.0`).
+
+- **Theme packs** (`packs/`, `src/packs.ts`): pictures and ready-made looks that apps download from
+  inside the app, without an app update. An app checks GitHub for the newest `pack-v*` release, shows
+  what's new, asks before downloading, and keeps the pack only when every file matches the sha256 in
+  its `manifest.json`. A pack never holds code. Every look is a theme code checked at WCAG AA before
+  release. Android has the same steps in `adapters/android/kotlin/SoulMarkPacks.kt`.
+- **Pack 1.0.0:** Glass's nine pictures, wide and tall, and seven Neon colors at full glow (Blue on
+  black, Purple on black, Purple fade, Green on green, Red on red, Blue on red, Red on blue).
+- **`soul-mark pack check | build | show`**, the `describe_pack` MCP tool and `schema/pack.schema.json`.
+- **Engine releases:** `engine-v<version>` holds every file apps copy (`web/`, `android/`) and their
+  sha256. `scripts/sync-engine.mjs` copies the engine into an app with a `SOURCE.md` that links back
+  here, and checks an app's copy against it. `checkForUpdates()` also tells an app about a newer engine,
+  so it can say "Update the app to get it".
+- **A released version never changes:** CI fails a pull request that changes a released pack or engine
+  without raising its version (`scripts/releases.mjs guard`). `.github/workflows/releases.yml` publishes
+  new versions when they reach main.
+- **Fix: `soul-mark check` and the MCP tools measured Neon's faded captions too light above 100% glow.**
+  Neon draws them stronger there so they stay readable; the check now measures what is drawn. Before,
+  `check` called readable Neon looks at 200% unreadable. New test over every Neon signature at full glow.
+- **Version:** 2.0.0 (was 2.0.0-alpha.2). `src/version.ts` is the one place it is set; package.json,
+  the CLI, the MCP server and the Kotlin must agree (tested).
+
 ## Unreleased (1 Dec 2026): Transparency follows the Frost switch; glass bars in the standard
 
 - **Glass:** linked to Frost, Transparency now follows the Frost switch, not its amount. With Frost on at
