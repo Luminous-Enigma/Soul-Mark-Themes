@@ -33,7 +33,13 @@ if (!["check", "copy"].includes(command) || !["web", "android"].includes(platfor
 const pairs = filesFor(platform, folders);
 if (command === "copy") {
   if (platform === "android") execFileSync("node", ["adapters/android/build.mjs"], { cwd: ROOT, stdio: "inherit" });
-  for (const { from, to } of pairs) {
+  for (const { from, to, name } of pairs) {
+    // A host's own meaning.ts (status colors from its Tailwind palette) is kept when it matches ours
+    // apart from that; anything else in it is overwritten like every other file.
+    if (name === "meaning.ts" && existsSync(to) && normalize(name, readFileSync(from, "utf8")) === normalize(name, readFileSync(to, "utf8"))) {
+      console.log("Kept the app's own meaning.ts (it reads its status colors from the app's palette).");
+      continue;
+    }
     mkdirSync(dirname(to), { recursive: true });
     cpSync(from, to);
   }
