@@ -108,8 +108,16 @@ The owner's ask: every app with Soul Mark can update from this repo, like the ap
 - [x] **Engine releases** (`engine-v<version>`): every file apps copy, with sha256s;
       `scripts/sync-engine.mjs` copies the engine into an app with a SOURCE.md linking back here.
 - [x] **A released version never changes** (CI's release guard).
-- [ ] **Browser Gaming Pad:** Theme pack in Settings > Theme (check, ask, download, install).
-- [ ] **ArtCraft (pull request 984):** the same engine as here, the pack check, and a link back.
+- [x] **Released:** `pack-v1.0.0` and `engine-v2.0.0`, checked live: an app on an older pack finds both,
+      downloads the pack and checks all 18 files.
+- [x] **Browser Gaming Pad 0.17.0:** Theme pack in Settings > Theme (check, ask, download, install);
+      its Soul Mark copy is engine 2.0.0. Needs the phone: a real download and the new pictures in Glass.
+- [x] **ArtCraft (fork pull request 7, its own version):** engine 2.0.0 exactly, the Theme pack in
+      Settings > Appearance, and a link back. Pull request 984 stays fixes only; this goes to ArtCraft
+      if and when they adopt it.
+- [ ] **Engine update check for the owner's older copies:** apps already say when a newer engine is out;
+      the owner updates their own copies with `sync-engine.mjs` for now.
+- [ ] **Wide backgrounds for more screen sizes** (later, owner's call).
 - [ ] **The owner's Dreamina backgrounds** in a new pack, wide and tall.
 
 ## Soul Mark in every Crafting App
