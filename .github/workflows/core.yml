@@ -24,14 +24,19 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          fetch-depth: 0          # every tag, for the release guard below
           persist-credentials: false
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: "22"
       - run: npm ci --no-audit --no-fund
       - run: npm run typecheck
+      - name: A released pack or engine never changes without a new version
+        run: node scripts/releases.mjs guard
       - name: Tests, including the full readability sweep
         run: npm test
+      - name: The theme pack is whole, safe and readable
+        run: node dist/cli.js pack check
 
   # The Catalina patcher: its tests run the script against stand-in Mac tools, so every command's
   # path is checked here without a Mac. A real build is only proven on a Mac.

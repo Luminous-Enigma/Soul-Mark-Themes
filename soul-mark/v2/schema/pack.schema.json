@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Luminous-Enigma/Soul-Mark-Themes/soul-mark/v2/schema/pack.schema.json",
+  "title": "Soul Mark theme pack",
+  "description": "A theme pack's list of contents (packs/manifest.json, written by `soul-mark pack build`). Apps download it, then every file, and keep the pack only when every file matches its sha256. packs/pack.json is the same without format and files.",
+  "type": "object",
+  "required": ["version", "engine", "notes", "pictures", "looks"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "format": { "const": 1, "description": "The manifest format. Apps that know only an older format ask for an app update." },
+    "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$", "description": "Released as the tag pack-v<version>." },
+    "engine": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$", "description": "The oldest engine that shows everything in the pack." },
+    "notes": { "type": "string", "description": "What's new, in plain words, shown before the person downloads." },
+    "pictures": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "tone", "wide", "tall"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z][a-z0-9]*)*$", "description": "The id a Glass theme code names." },
+          "name": { "type": "string", "minLength": 1 },
+          "tone": { "enum": ["light", "dark"], "description": "Which glass it suits first. Readability never depends on it." },
+          "wide": { "$ref": "#/$defs/path", "description": "At least 1920×1080, wider than tall." },
+          "tall": { "$ref": "#/$defs/path", "description": "At least 1080×1920, taller than wide." }
+        }
+      }
+    },
+    "looks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "code"],
+        "additionalProperties": false,
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "code": { "type": "string", "pattern": "^SM[0-9]+-", "description": "A Soul Mark theme code, readable with the guard on." }
+        }
+      }
+    },
+    "files": {
+      "type": "array",
+      "maxItems": 400,
+      "items": {
+        "type": "object",
+        "required": ["path", "bytes", "sha256"],
+        "additionalProperties": false,
+        "properties": {
+          "path": { "$ref": "#/$defs/path" },
+          "bytes": { "type": "integer", "minimum": 1, "maximum": 3000000 },
+          "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "path": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_-]*(?:/[a-z0-9][a-z0-9_-]*)*\\.(?:jpg|jpeg|png|webp)$" }
+  }
+}

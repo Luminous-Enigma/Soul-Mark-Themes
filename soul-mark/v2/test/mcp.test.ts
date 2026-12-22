@@ -18,6 +18,7 @@ const EXPECTED: Record<string, { effect: string; readOnlyHint: boolean; openWorl
   check_theme: { effect: "READ", readOnlyHint: true, openWorldHint: false },
   export_theme: { effect: "READ", readOnlyHint: true, openWorldHint: false },
   decode_theme_code: { effect: "READ", readOnlyHint: true, openWorldHint: false },
+  describe_pack: { effect: "READ", readOnlyHint: true, openWorldHint: false },
 };
 
 describe("the MCP server", () => {

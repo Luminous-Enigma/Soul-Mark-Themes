@@ -66,6 +66,10 @@ Tick every line for every family before calling an app's Soul Mark done.
 - [ ] **Theme code**: shown, Copy (with "Copied"), paste SM1 to SM4 and **Use code**, which opens the
       code's own family; "Not a Soul Mark code" for anything else.
 - [ ] **Start again from …** for the family.
+- [ ] **Theme pack** (22 Dec 2026): the pack in use ("Theme pack 1.0.0" or "Built in"), **Check for
+      updates**, what's new and its size, and download only when the person says yes; every file checked
+      against its sha256, all or nothing. New pictures join Glass's picker, new looks the signatures.
+      "Update the app to get these" for looks that need a newer engine. A link to Soul Mark Themes.
 - [ ] **About Soul Mark: <family>** at the very bottom, in ArtCraft's words.
 - [ ] Saved on the device and painted at once on the next start; every screen refreshes by itself
       when the theme changes.

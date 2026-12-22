@@ -220,6 +220,21 @@ See [`docs/ROADMAP.md`](docs/ROADMAP.md) for the order and what each one include
 
 ---
 
+## Updates
+
+Apps with Soul Mark stay current from this repo, through its
+[Releases](https://github.com/Luminous-Enigma/Soul-Mark-Themes/releases):
+
+- **Theme packs** (`pack-v1.0.0`, `pack-v1.1.0` and on): new pictures and looks. An app checks for a
+  new pack, shows what's new, asks before downloading, and keeps it only when every file matches its
+  fingerprint (sha256). No app update needed. A pack never holds code.
+- **The engine** (`engine-v2.0.0` and on): the part that keeps every text readable. It reaches an app
+  with that app's own update. Each app's copy says which engine it is and links back here.
+
+How to add pictures or looks: [`soul-mark/v2/packs/README.md`](soul-mark/v2/packs/README.md).
+
+---
+
 ## Agent-ready
 
 Everything here follows [Cornerstone](https://github.com/Luminous-Enigma/Cornerstone): each theme

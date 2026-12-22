@@ -17,6 +17,12 @@ CI checks, an MCP server, a skill and agent tests.
 | `src/glass.ts`         | Soul Mark: Glass: see-through layers, frost and smoke, checked; on the engine |
 | `src/glass-presets.ts` | Glass's pictures, fades and signature looks                                   |
 | `src/craft.ts`         | Solid Tones as a theme file for ArtCraft's Crafting Apps (`--format craft`)   |
+| `src/packs.ts`         | Theme packs and releases: update check and safe download (copied into apps)   |
+| `src/pack-files.ts`    | Builds and checks the pack on disk (`soul-mark pack`; Node only)              |
+| `src/version.ts`       | The engine's version, the one place it is set                                 |
+| `packs/`               | The theme pack: `pack.json` by hand, `manifest.json` built, pictures          |
+| `scripts/releases.mjs` | Release guard, plan and files for `pack-v*` and `engine-v*`                   |
+| `scripts/sync-engine.mjs` | Copies the engine into an app with SOURCE.md, and checks a copy            |
 | `src/tools.ts`         | Shared by the CLI and MCP: theme files, check, export, signature lookup       |
 | `src/cli.ts`           | The `soul-mark` command                                                       |
 | `src/mcp.ts`           | The MCP server; every tool is effect READ                                     |
@@ -45,8 +51,11 @@ npm test
 
 ## Rules
 
-- The engine files (`contrast.ts`, `meaning.ts`, `soul-mark.ts`, `presets.ts`, `soul-mark.spec.ts`)
-  are copied into ArtCraft. Change them here first; `scripts/compare-copy.mjs` shows drift.
+- The engine files (`ENGINE_FILES` in `scripts/releases.mjs`) are copied into apps. Change them here
+  first; `node scripts/sync-engine.mjs check web <folder>` shows drift.
+- A released pack or engine never changes. Changing one means a new version: `packs/pack.json` (then
+  `soul-mark pack build`), or `package.json` with `src/version.ts` and `SoulMarkPacks.kt`'s
+  `ENGINE_VERSION`. CI's release guard enforces it.
 - After changing `presets.ts`, run `npm run data` and commit `data/signatures.json`.
 - A new MCP tool needs an entry in `test/mcp.test.ts`'s EXPECTED, with annotations that match
   its effect. Tools that change, spend, send or delete need a person's confirmation in the app.
@@ -57,5 +66,5 @@ npm test
   (`rm -rf node_modules package-lock.json && npx npm@11.6.2 install`), then confirm
   `npm ci` works with Node 22's own npm 10, which CI uses. npm 10 itself fails to resolve
   vitest 4's peer packages, and an in-place npm 11 update can leave a lock npm 10 rejects.
-- Bump the version in `package.json`, `src/cli.ts` and `src/mcp.ts` together, and add a line to
-  `CHANGELOG.md`.
+- Bump the version in `package.json`, `src/version.ts` and `SoulMarkPacks.kt` together (a test checks),
+  and add a `## <version>` section to `CHANGELOG.md`: it becomes the release notes.

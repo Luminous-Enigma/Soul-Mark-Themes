@@ -18,8 +18,11 @@ import {
   type ThemeFile,
   themeFromText,
 } from "./tools";
+import { readFileSync } from "node:fs";
+import { PackError, readManifest, SOUL_MARK_RELEASES_URL, usableLooks } from "./packs";
+import { ENGINE_VERSION } from "./version";
 
-export const VERSION = "2.0.0-alpha.2";
+export const VERSION = ENGINE_VERSION;
 
 /** effect READ, per Cornerstone's Baseline Rule: changes nothing, talks to nothing outside, same answer every time. */
 const READ = { readOnlyHint: true, openWorldHint: false, idempotentHint: true } as const;
@@ -230,6 +233,71 @@ export function createServer() {
         if (!/^SM[1234]-/i.test(code.trim())) throw new InputError("BAD_CODE", "A theme code starts with SM1-, SM2-, SM3- or SM4-.");
         const file = themeFromText(code);
         return { file: file as unknown as Record<string, unknown>, composed: composed(file) as unknown as Record<string, unknown> };
+      }),
+  );
+
+  server.registerTool(
+    "describe_pack",
+    {
+      title: "Describe a Soul Mark theme pack",
+      description:
+        "Reads a theme pack's list of contents (manifest.json) and checks it: safe file names, a sha256 fingerprint and size for every file, every picture's wide and tall files, and every look's readability (WCAG AA). With no manifest it describes the pack that came with this server. A pack holds only pictures and theme codes, never code. Returns the contents and any problems; downloads, saves and installs nothing: installing a pack is the person's choice, in their app.",
+      inputSchema: {
+        manifest: z
+          .record(z.string(), z.unknown())
+          .optional()
+          .describe("A pack's manifest.json, as JSON. Leave it out to describe the pack bundled with this server."),
+      },
+      outputSchema: {
+        ok: z.boolean(),
+        problems: z.array(z.string()),
+        version: z.string().optional(),
+        engine: z.string().optional(),
+        notes: z.string().optional(),
+        pictures: z.array(z.object({ id: z.string(), name: z.string(), tone: z.string() })),
+        looks: z.array(z.object({ name: z.string(), code: z.string(), readable: z.boolean() })),
+        files: z.number(),
+        megabytes: z.number(),
+        releases: z.string(),
+      },
+      annotations: READ,
+    },
+    async ({ manifest }) =>
+      run(() => {
+        const raw = manifest ?? JSON.parse(readFileSync(new URL("../packs/manifest.json", import.meta.url), "utf8"));
+        const empty = { pictures: [], looks: [], files: 0, megabytes: 0, releases: SOUL_MARK_RELEASES_URL };
+        let m;
+        try {
+          m = readManifest(raw);
+        } catch (e) {
+          if (e instanceof PackError) return { ok: false, problems: [e.message], ...empty };
+          throw e;
+        }
+        const problems: string[] = [];
+        const looks = m.looks.map((l) => {
+          let readable = false;
+          try {
+            const r = checkTheme(themeFromText(l.code));
+            readable = r.readable && r.guard;
+          } catch {
+            readable = false;
+          }
+          if (!readable) problems.push(`${l.name} (${l.code}) isn't readable with the guard on, or isn't a theme code.`);
+          return { name: l.name, code: l.code, readable };
+        });
+        for (const l of usableLooks(m).later) problems.push(`${l.name} names a picture that isn't built in or in the pack.`);
+        return {
+          ok: problems.length === 0,
+          problems,
+          version: m.version,
+          engine: m.engine,
+          notes: m.notes,
+          pictures: m.pictures.map(({ id, name, tone }) => ({ id, name, tone })),
+          looks,
+          files: m.files.length,
+          megabytes: Math.round(m.files.reduce((a, f) => a + f.bytes, 0) / 1e4) / 100,
+          releases: SOUL_MARK_RELEASES_URL,
+        };
       }),
   );
 

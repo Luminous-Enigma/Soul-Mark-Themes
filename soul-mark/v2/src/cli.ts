@@ -1,6 +1,8 @@
 // soul-mark: the command line tool. Never interactive; --json on every command; errors as JSON
 // with --json; exit codes 0 (readable / done), 1 (falls short), 2 (bad input or usage).
-import { readFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import {
   checkTheme,
   codeOf,
@@ -15,8 +17,10 @@ import {
   type ThemeFile,
   themeFromText,
 } from "./tools";
+import { buildManifest, packProblems } from "./pack-files";
+import { ENGINE_VERSION } from "./version";
 
-const VERSION = "2.0.0-alpha.2";
+const VERSION = ENGINE_VERSION;
 
 const HELP = `soul-mark ${VERSION}: themes people compose from a few colors, with every text readable (WCAG AA).
 Four themes: Soul Mark: Solid Tones (one background color), Soul Mark: Gradients (two or three),
@@ -37,6 +41,10 @@ Usage:
   soul-mark encode <theme>                The short theme code (SM1-… solid, SM2-… gradient, SM3-… neon,
                                           SM4-… glass).
   soul-mark decode <code>                 The theme file for a code.
+  soul-mark pack check [folder]           Is the theme pack whole, safe and readable? Exit 0 yes, 1 no.
+  soul-mark pack build [folder]           Writes the pack's manifest.json (every file's size and sha256).
+  soul-mark pack show [folder]            What the pack holds.
+                                          The folder defaults to this package's packs/.
   soul-mark --help | --version
 
 <theme> is a theme file (path to .json), a theme code (SM1-… to SM4-…), or a signature's name in
@@ -214,9 +222,46 @@ function main(): number {
       out(file, JSON.stringify(file, null, 2));
       return 0;
     }
+    case "pack":
+      return packCommand(rest);
     default:
       throw new InputError("USAGE", `Unknown command ${JSON.stringify(command)}.`);
   }
+}
+
+/** pack check | build | show: the theme pack apps download (see src/packs.ts). */
+function packCommand(rest: string[]): number {
+  const [what, folder] = rest;
+  const dir = folder ?? fileURLToPath(new URL("../packs", import.meta.url));
+  if (what === "build") {
+    const manifest = buildManifest(dir);
+    writeFileSync(join(dir, "manifest.json"), JSON.stringify(manifest, null, 2) + "\n");
+    out({ version: manifest.version, files: manifest.files.length }, `Wrote manifest.json: pack ${manifest.version}, ${manifest.files.length} files.`);
+    return 0;
+  }
+  if (what === "check") {
+    const problems = packProblems(dir);
+    out(
+      { ok: problems.length === 0, problems },
+      problems.length ? `The pack can't be released yet:\n${problems.map((p) => `  - ${p}`).join("\n")}` : "The pack is whole, safe and readable.",
+    );
+    return problems.length ? 1 : 0;
+  }
+  if (what === "show") {
+    const m = buildManifest(dir);
+    const mb = (m.files.reduce((a, f) => a + f.bytes, 0) / 1e6).toFixed(1);
+    out(
+      m,
+      [
+        `Soul Mark theme pack ${m.version} (needs engine ${m.engine}), ${m.files.length} files, ${mb} MB`,
+        m.notes,
+        `Pictures: ${m.pictures.map((p) => p.name).join(", ") || "none"}`,
+        `Looks: ${m.looks.map((l) => l.name).join(", ") || "none"}`,
+      ].join("\n"),
+    );
+    return 0;
+  }
+  throw new InputError("USAGE", "pack needs check, build or show.");
 }
 
 /** compose for Soul Mark: Glass: one word (the accent) and --glass light|dark. */

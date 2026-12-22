@@ -25,7 +25,8 @@ ready-made combination.
 The same theme, built to the Baseline Rule. **This repo is where v2 is made.** ArtCraft gets a
 copy of the engine plus its own adapter (settings screen, CSS variables), sent once ArtCraft has
 merged v1. A preview branch on the ArtCraft fork runs the same copy, so the theme can be seen and
-screenshotted in the real app; `soul-mark/v2/scripts/compare-copy.mjs` fails if the copy drifts.
+screenshotted in the real app; `node soul-mark/v2/scripts/sync-engine.mjs check web <folder>` fails if
+the copy drifts.
 
 - [x] **Core:** the color engine and readability guard as a framework-free TypeScript package
       (`soul-mark/v2`), with gradients, tests and CI.
@@ -96,6 +97,20 @@ Strong, clear color for people who need it and people who like it.
 
 Textures and patterns behind the interface. Last, because keeping text readable over a pattern is
 the hardest problem here.
+
+## Updates from this repo (22 Dec 2026)
+
+The owner's ask: every app with Soul Mark can update from this repo, like the apps themselves.
+
+- [x] **Theme packs** (`soul-mark/v2/packs`): pictures and looks, released as `pack-v<version>`;
+      apps check, ask, download, check every sha256 and install. Pack 1.0.0: Glass's nine pictures and
+      seven Neon colors at full glow.
+- [x] **Engine releases** (`engine-v<version>`): every file apps copy, with sha256s;
+      `scripts/sync-engine.mjs` copies the engine into an app with a SOURCE.md linking back here.
+- [x] **A released version never changes** (CI's release guard).
+- [ ] **Browser Gaming Pad:** Theme pack in Settings > Theme (check, ask, download, install).
+- [ ] **ArtCraft (pull request 984):** the same engine as here, the pack check, and a link back.
+- [ ] **The owner's Dreamina backgrounds** in a new pack, wide and tall.
 
 ## Soul Mark in every Crafting App
 

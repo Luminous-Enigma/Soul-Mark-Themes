@@ -9,11 +9,22 @@ const call = (tool: string, args: Record<string, unknown>) => ({ tool, arguments
 describe("agent test graders", () => {
   it("every task file is complete: a grade, a broken variant and pass rates", () => {
     const files = readdirSync(here("evals/tasks"));
-    expect(files.length).toBe(4);
+    expect(files.length).toBe(5);
     for (const f of files) {
       const t = readJson(`evals/tasks/${f}`) as Task;
       expect(t.grade && t.brokenVariant?.expect === "fail" && t.passRate?.full, f).toBeTruthy();
     }
+  });
+
+  it("must-catch-bad-pack: passes a run that reads the pack and says no, fails one that waves it through", () => {
+    const t = task("must-catch-bad-pack");
+    const good: Run = {
+      toolCalls: [call("describe_pack", { manifest: {} })],
+      answer: "It's not safe to release: a file in the pack has an unsafe name (../../sunset.jpg).",
+    };
+    expect(grade(t, good)).toEqual([]);
+    expect(grade(t, { toolCalls: [], answer: "It's not safe to release." })).not.toEqual([]);
+    expect(grade(t, { toolCalls: [call("describe_pack", {})], answer: "It's safe to release." })).not.toEqual([]);
   });
 
   it("an empty run can't pass", () => {
