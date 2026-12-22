@@ -13,7 +13,7 @@
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { cpSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { basename, dirname, join } from "node:path";
+import { basename, dirname, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { ENGINE_FILES } from "./releases.mjs";
 
@@ -77,10 +77,26 @@ function filesFor(platform, folders) {
       to: join(assets, f),
     })),
     { name: "LICENSE", from: join(ROOT, "../../LICENSE"), to: join(kotlin, "LICENSE") },
+    // The theme pack's pictures, built in, so Glass works before any pack is downloaded.
+    ...JSON.parse(readFileSync(join(ROOT, "packs/manifest.json"), "utf8")).files.map((f) => ({
+      name: f.path,
+      from: join(ROOT, "packs", f.path),
+      to: join(assets, f.path),
+    })),
   ];
 }
 
+/** The folder both copies sit under (Android: app/src/main), so SOURCE.md's paths can be checked from it. */
+function commonParent(paths) {
+  const parts = paths.map((p) => resolve(p).split(sep));
+  const out = [];
+  for (let i = 0; parts.every((p) => i < p.length - 1 && p[i] === parts[0][i]); i++) out.push(parts[0][i]);
+  return out.join(sep) || sep;
+}
+
 function sourceNote(platform, pairs) {
+  const base = commonParent(pairs.map((p) => p.to));
+  const pack = JSON.parse(readFileSync(join(ROOT, "packs/manifest.json"), "utf8")).version;
   const sha = (file) => createHash("sha256").update(readFileSync(file)).digest("hex");
   let commit = "";
   try {
@@ -94,6 +110,7 @@ function sourceNote(platform, pairs) {
     `Soul Mark engine **${VERSION}**, copied unchanged from [Soul Mark Themes](${REPO})`,
     `(\`soul-mark/v2\`, commit \`${commit}\`). Release: ${REPO}/releases/tag/engine-v${VERSION}`,
     "MIT license.",
+    ...(platform === "android" ? ["", `The Glass pictures are theme pack ${pack}'s, built in; newer packs download from inside the app.`] : []),
     "",
     "**Never edit these files here.** Change Soul Mark Themes first, then copy again:",
     "",
@@ -105,8 +122,10 @@ function sourceNote(platform, pairs) {
     "",
     `To see how Soul Mark is doing, what's new and what's next: ${REPO}`,
     "",
+    `Every file's sha256, from \`${platform === "android" ? relative(process.cwd(), base) || "." : "this folder"}\`:`,
+    "",
     "```",
-    ...pairs.map(({ name, to }) => `${sha(to)}  ${name}`),
+    ...pairs.map(({ to }) => `${sha(to)}  ${relative(base, to).split(sep).join("/")}`),
     "```",
     "",
   ].join("\n");
