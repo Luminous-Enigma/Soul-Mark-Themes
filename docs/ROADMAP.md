@@ -118,7 +118,9 @@ The owner's ask: every app with Soul Mark can update from this repo, like the ap
 - [ ] **Engine update check for the owner's older copies:** apps already say when a newer engine is out;
       the owner updates their own copies with `sync-engine.mjs` for now.
 - [ ] **Wide backgrounds for more screen sizes** (later, owner's call).
-- [ ] **The owner's Dreamina backgrounds** in a new pack, wide and tall.
+- [x] **The owner's Dreamina backgrounds:** pack 1.1.0 adds 41 pictures in seven groups (Realistic,
+      Gaming, Tech, Science, Soft, Modders, Fantasy). Wide screens show each tall picture in the middle
+      over a soft blur of itself, until real wide versions are made.
 
 ## Soul Mark in every Crafting App
 

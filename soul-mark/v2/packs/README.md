@@ -9,16 +9,20 @@ update (see "Engine releases" in [`../README.md`](../README.md)).
 
 ## What's in this folder
 
-| File            | What it is                                                                         |
-|-----------------|------------------------------------------------------------------------------------|
-| `pack.json`     | The pack, written by hand: version, notes, pictures and looks                      |
-| `manifest.json` | Made by `soul-mark pack build`: `pack.json` plus every file's size and sha256      |
-| `glass/`        | Wide pictures (at least 1920×1080), one per picture id                             |
-| `glass/portrait/` | Tall pictures for phones (at least 1080×1920), same names                        |
+| File                | What it is                                                                     |
+|---------------------|--------------------------------------------------------------------------------|
+| `pack.json`         | The pack, written by hand: version, notes, pictures and looks                  |
+| `manifest.json`     | Made by `soul-mark pack build`: `pack.json` plus every file's size and sha256  |
+| `<group>/`          | Wide pictures (at least 1920×1080), one per picture id                         |
+| `<group>/portrait/` | Tall pictures for phones (at least 1080×1920), same names                      |
+
+Groups: `glass` (Glass's own nine, pack 1.0.0), and from pack 1.1.0 the owner's Dreamina pictures in
+`realistic`, `gaming`, `tech`, `science`, `soft`, `modders` and `fantasy`. A Dreamina picture is tall;
+its wide file shows it whole in the middle over a soft blur of itself, until a real wide version is made.
 
 ## Add pictures or looks
 
-1. Put each picture in twice: wide in `glass/<id>.jpg`, tall in `glass/portrait/<id>.jpg`.
+1. Put each picture in twice: wide in `<group>/<id>.jpg`, tall in `<group>/portrait/<id>.jpg`.
    Keep each under 1.5 MB (JPEG at quality 85 is plenty). The id is lowercase letters and digits,
    with hyphens before a letter (`night-city`, `rain2`; not `rain-2`), because Glass's theme
    codes name it.
