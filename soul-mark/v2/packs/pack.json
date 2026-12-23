@@ -1,8 +1,8 @@
 {
   "$schema": "../schema/pack.schema.json",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "engine": "2.0.0",
-  "notes": "The first Soul Mark theme pack: Glass's nine pictures, wide and tall, and seven new Neon colors at full glow.",
+  "notes": "41 new pictures for Glass, made in Dreamina, in seven groups: Realistic, Gaming, Tech, Science, Soft, Modders and Fantasy. Phones get each picture whole; wide screens show it in the middle over a soft blur. Everything from pack 1.0.0 is still here.",
   "pictures": [
     {
       "id": "quartz",
@@ -66,6 +66,293 @@
       "tone": "dark",
       "wide": "glass/night-city.jpg",
       "tall": "glass/portrait/night-city.jpg"
+    },
+    {
+      "id": "alpine-lake",
+      "name": "Alpine lake",
+      "tone": "dark",
+      "wide": "realistic/alpine-lake.jpg",
+      "tall": "realistic/portrait/alpine-lake.jpg"
+    },
+    {
+      "id": "rainy-street",
+      "name": "Rainy city street",
+      "tone": "dark",
+      "wide": "realistic/rainy-street.jpg",
+      "tall": "realistic/portrait/rainy-street.jpg"
+    },
+    {
+      "id": "desert-stars",
+      "name": "Dunes under the Milky Way",
+      "tone": "dark",
+      "wide": "realistic/desert-stars.jpg",
+      "tall": "realistic/portrait/desert-stars.jpg"
+    },
+    {
+      "id": "under-the-sea",
+      "name": "Under the ocean",
+      "tone": "light",
+      "wide": "realistic/under-the-sea.jpg",
+      "tall": "realistic/portrait/under-the-sea.jpg"
+    },
+    {
+      "id": "forest-light",
+      "name": "Forest canopy",
+      "tone": "dark",
+      "wide": "realistic/forest-light.jpg",
+      "tall": "realistic/portrait/forest-light.jpg"
+    },
+    {
+      "id": "mech",
+      "name": "Mech over a city",
+      "tone": "dark",
+      "wide": "gaming/mech.jpg",
+      "tall": "gaming/portrait/mech.jpg"
+    },
+    {
+      "id": "pixel-city",
+      "name": "Pixel-art skyline",
+      "tone": "dark",
+      "wide": "gaming/pixel-city.jpg",
+      "tall": "gaming/portrait/pixel-city.jpg"
+    },
+    {
+      "id": "crystal-cave",
+      "name": "Crystal cavern",
+      "tone": "dark",
+      "wide": "gaming/crystal-cave.jpg",
+      "tall": "gaming/portrait/crystal-cave.jpg"
+    },
+    {
+      "id": "neon-rooftop",
+      "name": "Cyberpunk rooftop",
+      "tone": "dark",
+      "wide": "gaming/neon-rooftop.jpg",
+      "tall": "gaming/portrait/neon-rooftop.jpg"
+    },
+    {
+      "id": "sky-islands",
+      "name": "Floating islands",
+      "tone": "light",
+      "wide": "gaming/sky-islands.jpg",
+      "tall": "gaming/portrait/sky-islands.jpg"
+    },
+    {
+      "id": "circuit",
+      "name": "Circuit board",
+      "tone": "dark",
+      "wide": "tech/circuit.jpg",
+      "tall": "tech/portrait/circuit.jpg"
+    },
+    {
+      "id": "data-center",
+      "name": "Data center",
+      "tone": "dark",
+      "wide": "tech/data-center.jpg",
+      "tall": "tech/portrait/data-center.jpg"
+    },
+    {
+      "id": "ribbons",
+      "name": "Light ribbons",
+      "tone": "dark",
+      "wide": "tech/ribbons.jpg",
+      "tall": "tech/portrait/ribbons.jpg"
+    },
+    {
+      "id": "streams",
+      "name": "Light streams",
+      "tone": "dark",
+      "wide": "tech/streams.jpg",
+      "tall": "tech/portrait/streams.jpg"
+    },
+    {
+      "id": "frosted",
+      "name": "Frosted glass shapes",
+      "tone": "light",
+      "wide": "tech/frosted.jpg",
+      "tall": "tech/portrait/frosted.jpg"
+    },
+    {
+      "id": "nebula",
+      "name": "Nebula pillars",
+      "tone": "dark",
+      "wide": "science/nebula.jpg",
+      "tall": "science/portrait/nebula.jpg"
+    },
+    {
+      "id": "earth-night",
+      "name": "Earth at night",
+      "tone": "dark",
+      "wide": "science/earth-night.jpg",
+      "tall": "science/portrait/earth-night.jpg"
+    },
+    {
+      "id": "snowflake",
+      "name": "Snowflake",
+      "tone": "dark",
+      "wide": "science/snowflake.jpg",
+      "tall": "science/portrait/snowflake.jpg"
+    },
+    {
+      "id": "dna",
+      "name": "DNA helix",
+      "tone": "dark",
+      "wide": "science/dna.jpg",
+      "tall": "science/portrait/dna.jpg"
+    },
+    {
+      "id": "blossoms",
+      "name": "Cherry blossoms",
+      "tone": "light",
+      "wide": "soft/blossoms.jpg",
+      "tall": "soft/portrait/blossoms.jpg"
+    },
+    {
+      "id": "pastel-sky",
+      "name": "Cotton-candy clouds",
+      "tone": "light",
+      "wide": "soft/pastel-sky.jpg",
+      "tall": "soft/portrait/pastel-sky.jpg"
+    },
+    {
+      "id": "silk",
+      "name": "Blush silk",
+      "tone": "light",
+      "wide": "soft/silk.jpg",
+      "tall": "soft/portrait/silk.jpg"
+    },
+    {
+      "id": "lavender",
+      "name": "Lavender field",
+      "tone": "light",
+      "wide": "soft/lavender.jpg",
+      "tall": "soft/portrait/lavender.jpg"
+    },
+    {
+      "id": "bubbles",
+      "name": "Bubbles and pearls",
+      "tone": "light",
+      "wide": "soft/bubbles.jpg",
+      "tall": "soft/portrait/bubbles.jpg"
+    },
+    {
+      "id": "cyberdeck",
+      "name": "Cyberdeck",
+      "tone": "dark",
+      "wide": "modders/cyberdeck.jpg",
+      "tall": "modders/portrait/cyberdeck.jpg"
+    },
+    {
+      "id": "printer",
+      "name": "3D printer",
+      "tone": "dark",
+      "wide": "modders/printer.jpg",
+      "tall": "modders/portrait/printer.jpg"
+    },
+    {
+      "id": "blueprint",
+      "name": "Blueprint",
+      "tone": "dark",
+      "wide": "modders/blueprint.jpg",
+      "tall": "modders/portrait/blueprint.jpg"
+    },
+    {
+      "id": "keyboard",
+      "name": "Keyboard build",
+      "tone": "dark",
+      "wide": "modders/keyboard.jpg",
+      "tall": "modders/portrait/keyboard.jpg"
+    },
+    {
+      "id": "handheld",
+      "name": "Handheld mod",
+      "tone": "dark",
+      "wide": "modders/handheld.jpg",
+      "tall": "modders/portrait/handheld.jpg"
+    },
+    {
+      "id": "handheld-starry",
+      "name": "Starry handheld",
+      "tone": "dark",
+      "wide": "modders/handheld-starry.jpg",
+      "tall": "modders/portrait/handheld-starry.jpg"
+    },
+    {
+      "id": "portal",
+      "name": "Forest portal",
+      "tone": "dark",
+      "wide": "fantasy/portal.jpg",
+      "tall": "fantasy/portrait/portal.jpg"
+    },
+    {
+      "id": "portal-mist",
+      "name": "Misty portal",
+      "tone": "dark",
+      "wide": "fantasy/portal-mist.jpg",
+      "tall": "fantasy/portrait/portal-mist.jpg"
+    },
+    {
+      "id": "starship",
+      "name": "Desert starship",
+      "tone": "dark",
+      "wide": "fantasy/starship.jpg",
+      "tall": "fantasy/portrait/starship.jpg"
+    },
+    {
+      "id": "starship-dusk",
+      "name": "Starship at dusk",
+      "tone": "dark",
+      "wide": "fantasy/starship-dusk.jpg",
+      "tall": "fantasy/portrait/starship-dusk.jpg"
+    },
+    {
+      "id": "castle",
+      "name": "Castle of magic",
+      "tone": "dark",
+      "wide": "fantasy/castle.jpg",
+      "tall": "fantasy/portrait/castle.jpg"
+    },
+    {
+      "id": "dragon",
+      "name": "Dragon peak",
+      "tone": "dark",
+      "wide": "fantasy/dragon.jpg",
+      "tall": "fantasy/portrait/dragon.jpg"
+    },
+    {
+      "id": "fleet",
+      "name": "Starfighter fleet",
+      "tone": "dark",
+      "wide": "fantasy/fleet.jpg",
+      "tall": "fantasy/portrait/fleet.jpg"
+    },
+    {
+      "id": "mushrooms",
+      "name": "Mushroom forest",
+      "tone": "dark",
+      "wide": "fantasy/mushrooms.jpg",
+      "tall": "fantasy/portrait/mushrooms.jpg"
+    },
+    {
+      "id": "mushrooms-deep",
+      "name": "Deep mushroom forest",
+      "tone": "dark",
+      "wide": "fantasy/mushrooms-deep.jpg",
+      "tall": "fantasy/portrait/mushrooms-deep.jpg"
+    },
+    {
+      "id": "sea-monster",
+      "name": "Sea monster",
+      "tone": "dark",
+      "wide": "fantasy/sea-monster.jpg",
+      "tall": "fantasy/portrait/sea-monster.jpg"
+    },
+    {
+      "id": "forge",
+      "name": "Dwarven forge",
+      "tone": "dark",
+      "wide": "fantasy/forge.jpg",
+      "tall": "fantasy/portrait/forge.jpg"
     }
   ],
   "looks": [
