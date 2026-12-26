@@ -131,7 +131,7 @@ and the app is updated; change its row then.
 | Ensemble Editor     | 2.0.0  | yes         | all        | Pull request open (0.8.0) |
 | VidScripter         | 2.0.0  | yes         | all it can | Released, 0.38.0          |
 | Watchers            | 2.0.0  | yes         | all it can | Pull request open         |
-| Wisdom Collections  | 2.0.0  | yes         | all        | Pull request, not shipped |
+| Wisdom Collections  | 2.0.0  | yes         | all        | Merged 26 Dec 2026        |
 | ArtCraft (the fork) | 2.0.0  | yes         | all        | The fork's pull request 7 |
 | Hurricane Mesh      | none   | no          | no         | Not on this engine yet    |
 
