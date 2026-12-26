@@ -83,8 +83,9 @@ function filesFor(platform, folders) {
       to: join(assets, f),
     })),
     { name: "LICENSE", from: join(ROOT, "../../LICENSE"), to: join(kotlin, "LICENSE") },
-    // The theme pack's pictures, built in, so Glass works before any pack is downloaded.
-    ...JSON.parse(readFileSync(join(ROOT, "packs/manifest.json"), "utf8")).files.map((f) => ({
+    // Glass's own nine pictures, built in, so Glass works before any pack is downloaded. The pack's
+    // other pictures stay out: people download them from inside the app, only if they want them.
+    ...JSON.parse(readFileSync(join(ROOT, "packs/manifest.json"), "utf8")).files.filter((f) => f.path.startsWith("glass/")).map((f) => ({
       name: f.path,
       from: join(ROOT, "packs", f.path),
       to: join(assets, f.path),
@@ -100,15 +101,28 @@ function commonParent(paths) {
   return out.join(sep) || sep;
 }
 
+function git(cwd, ...args) {
+  return execFileSync("git", args, { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim();
+}
+
 function sourceNote(platform, pairs) {
   const base = commonParent(pairs.map((p) => p.to));
-  const pack = JSON.parse(readFileSync(join(ROOT, "packs/manifest.json"), "utf8")).version;
   const sha = (file) => createHash("sha256").update(readFileSync(file)).digest("hex");
   let commit = "";
   try {
-    commit = execFileSync("git", ["rev-parse", "HEAD"], { cwd: ROOT, encoding: "utf8" }).trim();
+    commit = git(ROOT, "rev-list", "-1", `engine-v${VERSION}`); // the release itself, when its tag is here
   } catch {
-    commit = "unknown";
+    try {
+      commit = git(ROOT, "rev-parse", "HEAD");
+    } catch {
+      commit = "unknown";
+    }
+  }
+  let from = "";
+  try {
+    from = relative(git(base, "rev-parse", "--show-toplevel"), base);
+  } catch {
+    from = relative(process.cwd(), base);
   }
   return [
     "# Soul Mark engine (copy)",
@@ -116,7 +130,7 @@ function sourceNote(platform, pairs) {
     `Soul Mark engine **${VERSION}**, copied unchanged from [Soul Mark Themes](${REPO})`,
     `(\`soul-mark/v2\`, commit \`${commit}\`). Release: ${REPO}/releases/tag/engine-v${VERSION}`,
     "MIT license.",
-    ...(platform === "android" ? ["", `The Glass pictures are theme pack ${pack}'s, built in; newer packs download from inside the app.`] : []),
+    ...(platform === "android" ? ["", `The Glass pictures are theme pack 1.0.0's, built in; newer packs download from inside the app.`] : []),
     "",
     "**Never edit these files here.** Change Soul Mark Themes first, then copy again:",
     "",
@@ -128,7 +142,7 @@ function sourceNote(platform, pairs) {
     "",
     `To see how Soul Mark is doing, what's new and what's next: ${REPO}`,
     "",
-    `Every file's sha256, from \`${platform === "android" ? relative(process.cwd(), base) || "." : "this folder"}\`:`,
+    `Every file's sha256, from \`${platform === "android" ? from || "." : "this folder"}\`:`,
     "",
     "```",
     ...pairs.map(({ to }) => `${sha(to)}  ${relative(base, to).split(sep).join("/")}`),

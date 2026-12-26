@@ -3,6 +3,14 @@
 Soul Mark v2's core. Versions follow semantic versioning (breaking.feature.fix).
 
 
+## Unreleased
+
+Tools and tests only; the engine apps copy is still 2.0.0, unchanged.
+
+- **Agent tests run 10 times per task by default** (the full tier); 3 (quick) is for a cheap first look.
+- **`sync-engine.mjs copy android`** takes the Glass pictures only, not every pack picture (24 MB), and writes
+  the commit of the release it copied.
+
 ## 2.0.0 (22 Dec 2026): theme packs and engine releases
 
 The first engine published as a release (`engine-v2.0.0`), with the first theme pack (`pack-v1.0.0`).

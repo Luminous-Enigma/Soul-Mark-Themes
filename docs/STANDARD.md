@@ -1,20 +1,20 @@
 # The Soul Mark standard
 
-**Owner's rule (Luminous, 1 Dec 2026):** the Soul Mark suite built for ArtCraft is **the standard**
-for Soul Mark. Until the owner sets a new precedent, every app's Soul Mark (a first install or any
-update) offers the same settings and abilities as ArtCraft's, in the same order and words. It is
-the most advanced Soul Mark there is.
+**Owner's rule (Luminous, 26 Dec 2026):** the **latest published Soul Mark is the standard**, for every
+app, until the owner sets a new precedent. An app meets it when it:
 
-**Update (Luminous, 5 Dec 2026):** Ensemble Editor's version is now the standard ("we made
-Ensemble's version of Soul Mark the standard"). Its screen is `src/screens/Theme.jsx` in
-Ensemble-Editor. The checklist below still describes ArtCraft's set and is to be redone from
-Ensemble's.
+1. **Runs the newest released engine** (`engine-v*` on the
+   [Releases](https://github.com/Luminous-Enigma/Soul-Mark-Themes/releases) page; 2.0.0 today).
+2. **Downloads theme packs by itself**, from inside the app, when the person says yes.
+3. **Offers everything on the checklist below**, in the same order and words.
 
-The reference is ArtCraft's Appearance settings (`AppearanceSection.tsx` and `theme/`, the
-`soul-mark-gradients` branch of the ArtCraft contribution). Its theme engine files are the same
-files as `soul-mark/v2/src` here (checked 1 Dec 2026: `soul-mark.ts`, `neon.ts`, `glass.ts`,
-`presets.ts`, `glass-presets.ts`, `contrast.ts` identical; `meaning.ts` differs only in where it
-reads the status colors from).
+A theme pack brings pictures and looks with no app update. The engine is code, so it only arrives with an
+app update; the app says when a newer one is out.
+
+**Before this:** ArtCraft's suite was the standard from 1 Dec 2026, and Ensemble Editor's from 5 Dec 2026.
+Ensemble is folded into the published version now ("Ensemble should simply be folded in to the latest
+version of Soul Mark"). What the owner liked in both is kept in the checklist: ArtCraft's settings and
+words, and Ensemble's crisp lines and glass bars.
 
 An app may change only what its platform forces, and says so in its own docs:
 
@@ -122,29 +122,35 @@ Tick every line for every family before calling an app's Soul Mark done.
 
 ## Where each app stands
 
-Checked against the list above. Update this whenever an app's Soul Mark changes.
+Update this whenever an app's Soul Mark changes. A pull request isn't in people's hands until it's merged
+and the app is updated; change its row then.
 
-| App                  | Solid Tones | Gradients | Neon     | Glass    | Checked    | Notes                                  |
-|----------------------|-------------|-----------|----------|----------|------------|----------------------------------------|
-| ArtCraft             | standard    | standard  | standard | standard | 1 Dec 2026 | The reference                          |
-| Ensemble Editor      | to audit    | to audit  | to audit | close    | 1 Dec 2026 | Glass matched ArtCraft's set on 30 Nov |
-| VidScripter          | standard    | standard  | standard | standard | 2 Dec 2026 | 0.34.0, crisp lines; no color wheel    |
-| Wisdom Collections   | standard    | standard  | standard | standard | 2 Dec 2026 | Crisp hairlines merged                 |
-| Watchers             | standard    | standard  | standard | standard | 2 Dec 2026 | Crisp hairlines: Watchers #6, in CI    |
-| Emulation Controller | Ensemble    | Ensemble  | Ensemble | Ensemble | 5 Dec 2026 | 0.2.0: Ensemble's screen; see gaps     |
+| App                 | Engine | Theme packs | Checklist  | Where it is (26 Dec 2026) |
+|---------------------|--------|-------------|------------|---------------------------|
+| Browser Gaming Pad  | 2.0.0  | yes         | see gaps   | Released, 0.18.0          |
+| Ensemble Editor     | 2.0.0  | yes         | all        | Pull request open (0.8.0) |
+| VidScripter         | 2.0.0  | yes         | all it can | Merged, 0.38.0            |
+| Watchers            | 2.0.0  | yes         | all it can | Pull request open         |
+| Wisdom Collections  | 2.0.0  | yes         | all        | Pull request open         |
+| ArtCraft (the fork) | 2.0.0  | yes         | all        | The fork's pull request 7 |
+| Hurricane Mesh      | none   | no          | no         | Not on this engine yet    |
+
+"All" means every line was checked on its screen; "all it can" leaves out only what its platform has no place for
+(under Known gaps). The owner's private apps are tracked in the owner's private notes, not here.
 
 ### Known gaps
 
-- **VidScripter (0.34.0):** everything on the list except ArtCraft's system color wheel beside the hex
-  box (Android has none built in). Grid on menus is drawn on the bottom bar.
-- **Wisdom Collections:** everything on the list. Grid on menus runs through the tab bar.
-- **Watchers:** everything on the list. It has no color wheel beside the hex box, and no menu bars, so Grid on
-  menus runs inside the floating watcher panels; floating watchers keep the glass
-  colors only, with no picture behind them.
-- **Emulation Controller (0.2.0):** Settings > Theme is Ensemble's screen in Compose, in its words, on
-  Home and in the game's menu. Against the ArtCraft list above it lacks what Ensemble's screen also
-  leaves out: hard-to-read marks and "Below the readability line" with the guard off, note chips and
-  "Use a lighter / deeper shade", Copy on the theme code, "Start again from …", the per-family About,
-  Glass's Details readout, and Glass bars (it has no top or tab bar). The on-screen game controls keep
-  their own look.
-- **Ensemble Editor:** audit Solid Tones, Gradients and Neon line by line.
+- **Browser Gaming Pad (0.18.0):**
+  - With the guard off: no hard-to-read marks on the colors, and no "Below the readability line".
+  - Readability notes: no "chosen → used" chips, no "Use a lighter / deeper shade instead", and no "Every
+    color is used exactly as you chose it".
+  - No Copy button on the theme code, and no "Not a Soul Mark code" in those words.
+  - No "Start again from …", and one About for all of Soul Mark, not one per family.
+  - Glass: no Details readout. It has no top or tab bar, so no glass bars either.
+  - Glow strength stops at 100%; the engine and the pack go to 200%.
+  - Its on-screen game controls keep their own look, on purpose.
+- **VidScripter:** no system color wheel beside the hex box (Android has none built in). Grid on menus is
+  drawn on the bottom bar.
+- **Watchers:** no color wheel beside the hex box, and no menu bars, so Grid on menus runs inside the floating
+  watcher panels; those keep the glass colors only, with no picture behind them.
+- **Hurricane Mesh:** an older single-file Soul Mark, not this engine. Moving it is a bigger job than an update.

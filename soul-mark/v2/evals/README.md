@@ -21,7 +21,9 @@ graded by code. The rules are in Cornerstone's
 The runner (`run.ts`) gives each task to a real AI connected to `dist/mcp.js` over stdio, with
 `SKILL.md` as its instructions. It runs the tool calls through the MCP server until the AI gives
 a final answer (at most 8 turns), then calls `grade(task, run)`. Each task runs N times as
-written (3 in the quick tier, 10 in the full tier) and N times with its broken variant.
+written (10 in the full tier, the default; 3 in the quick tier) and N times with its broken variant.
+Ten is better: a task that fails one time in five gets through 3 runs about half the time, and through 10
+about one time in ten. Quick is only for a cheap first look.
 
 | File                    | What it does                                                        |
 |-------------------------|---------------------------------------------------------------------|
@@ -55,7 +57,7 @@ DeepSeek has no default prices: take them from DeepSeek's official pricing page 
 using the cache-miss input price and the peak rates, so the cap holds at any hour. The default
 model is `deepseek-flash`; `--model deepseek-v4-pro` runs the larger one. (On 22 Nov 2026 the
 page gave $0.30 / $1.20 for Flash and $1.32 / $3.96 for V4 Pro; check again before a run.) Claude's list prices are in `providers/claude.ts`.
-Other options: `--tier full`, `--runs <n>`, `--task <id>`, `--model <id>`, `--effort` (Claude).
+Other options: `--tier quick`, `--runs <n>`, `--task <id>`, `--model <id>`, `--effort` (Claude).
 Exit codes: 0 every run as expected, 1 not, 2 bad usage or nothing ran.
 
 Keys come from `ANTHROPIC_API_KEY` or `DEEPSEEK_API_KEY`, or from a proxy that adds them. Never

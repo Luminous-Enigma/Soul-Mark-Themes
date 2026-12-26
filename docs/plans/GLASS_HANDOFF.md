@@ -1,5 +1,8 @@
 # Handoff: Soul Mark: Glass
 
+**Done and released:** Glass is in engine 2.0.0 (22 Dec 2026). This page is kept as a record of how it was
+planned; what it says about "next" was true on 23 Nov 2026. For today, read `docs/ROADMAP.md`.
+
 For the Claude session that builds Soul Mark: Glass. Read this first, then `CLAUDE.md`,
 `docs/ROADMAP.md` and `soul-mark/v2/AGENTS.md`. Everything learned from Soul Mark: Solid Tones,
 Gradients and Neon is here, so Glass starts where Neon finished.

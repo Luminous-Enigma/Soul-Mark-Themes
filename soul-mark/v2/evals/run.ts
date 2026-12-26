@@ -11,7 +11,7 @@ import { runSuite, summarize, type Report } from "./suite";
 
 const HELP = `Usage: npm run eval -- --provider claude|deepseek --max-usd <dollars> [options]
 
-  --tier quick|full       quick: 3 runs per task (default); full: 10
+  --tier quick|full       full: 10 runs per task (default); quick: 3, a cheap first look
   --runs <n>              runs per task, instead of the tier's
   --task <id>             only this task (repeatable)
   --model <id>            claude: claude-opus-5-5 (default); deepseek: deepseek-flash (default)
@@ -32,7 +32,7 @@ function main(): Promise<number> | number {
   }
   const maxUsd = Number(args["max-usd"]);
   if (!args["max-usd"] || !(maxUsd > 0)) return usage("--max-usd is required: the most this run may spend, in dollars.");
-  const tier = args.tier ?? "quick";
+  const tier = args.tier ?? "full";
   if (tier !== "quick" && tier !== "full") return usage("--tier is quick or full.");
   const runs = args.runs ? Number(args.runs) : tier === "quick" ? 3 : 10;
   if (!Number.isInteger(runs) || runs < 1) return usage("--runs is a whole number, 1 or more.");

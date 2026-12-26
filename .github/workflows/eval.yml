@@ -13,10 +13,11 @@ on:
         type: choice
         options: [claude, deepseek]
       tier:
-        description: "quick (3 runs per task) or full (10)"
+        description: "full (10 runs per task, better) or quick (3, cheaper)"
         required: true
         type: choice
-        options: [quick, full]
+        default: full
+        options: [full, quick]
       max_usd:
         description: "The most this run may spend, in US dollars"
         required: true
