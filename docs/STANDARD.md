@@ -129,9 +129,9 @@ and the app is updated; change its row then.
 |---------------------|--------|-------------|------------|---------------------------|
 | Browser Gaming Pad  | 2.0.0  | yes         | see gaps   | Released, 0.18.0          |
 | Ensemble Editor     | 2.0.0  | yes         | all        | Pull request open (0.8.0) |
-| VidScripter         | 2.0.0  | yes         | all it can | Merged, 0.38.0            |
+| VidScripter         | 2.0.0  | yes         | all it can | Released, 0.38.0          |
 | Watchers            | 2.0.0  | yes         | all it can | Pull request open         |
-| Wisdom Collections  | 2.0.0  | yes         | all        | Pull request open         |
+| Wisdom Collections  | 2.0.0  | yes         | all        | Pull request, not shipped |
 | ArtCraft (the fork) | 2.0.0  | yes         | all        | The fork's pull request 7 |
 | Hurricane Mesh      | none   | no          | no         | Not on this engine yet    |
 
