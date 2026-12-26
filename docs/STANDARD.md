@@ -115,10 +115,15 @@ Tick every line for every family before calling an app's Soul Mark done.
 - [ ] **Glass bars, the signature** (owner, 1 Dec 2026, from Ensemble, whose Glass "actually works
       properly"): the top bar and the tab bar float over the page; content scrolls underneath and shows
       through each bar, blurred. A bar is panel glass at the panels' own fill (`stackedFill`, what
-      Transparency sets), blurred by Frost (the top bar always at least a light frost, 14 px), exactly
-      as Ensemble's CSS draws it. Lists leave room at their end so nothing stays hidden under the tab
-      bar. At high Transparency with little Frost, labels on a bar sit on thin glass over whatever
-      scrolls by, which the engine doesn't measure; that's Ensemble's look, kept on purpose.
+      Transparency sets), blurred by Frost (the top bar always at least a light frost, 14 px). Lists leave
+      room at their end so nothing stays hidden under the tab bar.
+- [ ] **The tab bar is never fully clear by itself** (owner, 26 Dec 2026: "It follows all the way... til it can't
+      due to readability... only way to get full is the switch after that"): it matches Frost and Transparency
+      exactly while its names read over the page's words, 4.5 to 1 over a mid-gray picture and 3 to 1 over pure
+      black and pure white, and stops there, with more blur first and then more tint. **Fully clear bottom bar**,
+      in Glass's settings and off by default, takes its glass away. It's the app's own setting, so theme codes
+      don't change. It's measured on words, so a very bright picture under a very clear bar can still make a name
+      faint. Kotlin and JavaScript apps carry the same rule with the same numbers (`GlassBars.kt`, `glassBar.js`).
 
 ## Where each app stands
 
@@ -128,9 +133,9 @@ and the app is updated; change its row then.
 | App                 | Engine | Theme packs | Checklist  | Where it is (26 Dec 2026) |
 |---------------------|--------|-------------|------------|---------------------------|
 | Browser Gaming Pad  | 2.0.0  | yes         | see gaps   | Released, 0.18.0          |
-| Ensemble Editor     | 2.0.0  | yes         | all        | Pull request open (0.8.0) |
-| VidScripter         | 2.0.0  | yes         | all it can | Released, 0.38.0          |
-| Watchers            | 2.0.0  | yes         | all it can | Pull request open         |
+| Ensemble Editor     | 2.0.0  | yes         | all        | Merged, 0.8.0; 0.8.1 next |
+| VidScripter         | 2.0.0  | yes         | all it can | Released, 0.38.2          |
+| Watchers            | 2.0.0  | yes         | all it can | Merged 26 Dec 2026        |
 | Wisdom Collections  | 2.0.0  | yes         | all        | Merged 26 Dec 2026        |
 | ArtCraft (the fork) | 2.0.0  | yes         | all        | The fork's pull request 7 |
 | Hurricane Mesh      | none   | no          | no         | Not on this engine yet    |
@@ -140,6 +145,7 @@ and the app is updated; change its row then.
 
 ### Known gaps
 
+- **Ensemble Editor:** the tab bar that stops where its names read is in 0.8.1, still a pull request.
 - **Browser Gaming Pad (0.18.0):**
   - With the guard off: no hard-to-read marks on the colors, and no "Below the readability line".
   - Readability notes: no "chosen → used" chips, no "Use a lighter / deeper shade instead", and no "Every
