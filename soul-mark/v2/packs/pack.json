@@ -1,8 +1,8 @@
 {
   "$schema": "../schema/pack.schema.json",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "engine": "2.0.0",
-  "notes": "41 new pictures for Glass, made in Dreamina, in seven groups: Realistic, Gaming, Tech, Science, Soft, Modders and Fantasy. Phones get each picture whole; wide screens show it in the middle over a soft blur. Everything from pack 1.0.0 is still here.",
+  "notes": "The same pictures and looks as 1.1.0, with their license made clear: the 41 pictures made with Dreamina (Realistic, Gaming, Tech, Science, Soft, Modders and Fantasy) are not under Soul Mark's MIT license. Whether they may be used commercially isn't settled, and no license to them is granted here. Glass's own nine pictures and every look are still MIT. NOTICE.md in the pack lists them.",
   "pictures": [
     {
       "id": "quartz",

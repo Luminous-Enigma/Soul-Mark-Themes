@@ -140,6 +140,8 @@ function packAssets(tag, version, out) {
       "and keep the pack only when every file matches the sha256 in `manifest.json`. A pack holds pictures and theme",
       "codes, never code. Every look was checked for readability (WCAG AA) before release.",
       "",
+      "Soul Mark is under the MIT License, except the pictures listed in `NOTICE.md`, in the zip.",
+      "",
       `To look by hand: download \`soul-mark-pack-${version}.zip\`.`,
     ].join("\n") + "\n",
   );

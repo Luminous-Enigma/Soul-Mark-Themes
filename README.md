@@ -280,6 +280,10 @@ Security problems: please report them privately, as [SECURITY.md](SECURITY.md) e
 
 [MIT](LICENSE): use it in any app, change it, share it. Keep the copyright line.
 
+**Except 41 pictures.** The Glass pictures made with Dreamina, in theme packs 1.1.0 and later, aren't covered by
+the MIT license. Whether they may be used commercially isn't settled, and no license to them is granted here.
+[NOTICE.md](NOTICE.md) says which ones. Glass's own nine pictures, the engine, the colors and every look are MIT.
+
 The copy of Soul Mark v1 that lives in ArtCraft is under ArtCraft's own license there; this
 repository is where Soul Mark is published openly.
 

@@ -74,7 +74,7 @@ export function packProblems(dir: string): string[] {
   // Every file in the folder is in the pack, and every file is a picture the right shape and size.
   const listed = new Set(manifest.files.map((f) => f.path));
   for (const path of filesIn(dir)) {
-    if (path === "pack.json" || path === "manifest.json" || path === "README.md") continue;
+    if (path === "pack.json" || path === "manifest.json" || path === "README.md" || path === "NOTICE.md") continue;
     if (!listed.has(path)) problems.push(`${path} is in the folder but no picture uses it.`);
   }
   const builtIn = new Set(GLASS_PICTURES.map((p) => p.id));
