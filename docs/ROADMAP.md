@@ -1,7 +1,11 @@
 # Roadmap
 
 Order, as decided by the owner: Soul Mark: Solid Tones (v1, then v2), Soul Mark: Gradients,
-Soul Mark: Neon, Soul Mark: Glass, Soul Mark: High Contrast, then Soul Mark: Patterns last.
+Soul Mark: Neon, Soul Mark: Glass, then Soul Mark: Patterns, and Soul Mark: High Contrast after it
+(owner, 26 Dec 2026: Patterns before High Contrast).
+
+**Where we are (26 Dec 2026):** Solid Tones v2, Gradients, Neon and Glass are released, in engine 2.0.0
+with theme packs 1.0.0 and 1.1.0. Solid Tones v1 waits on ArtCraft. **Next: Patterns.**
 
 Every theme is named "Soul Mark: <name>" wherever people see it.
 
@@ -14,13 +18,13 @@ Every theme uses the same layout people already know from Soul Mark:
 Every theme keeps the readability promise: all text meets WCAG AA, checked by tests over every
 ready-made combination.
 
-## 1. Soul Mark: Solid Tones, v1 (frozen)
+## 1. Soul Mark: Solid Tones, v1 (frozen, waiting on ArtCraft)
 
 - Exactly the version merged into ArtCraft, copied once it is merged, with the ArtCraft commit it
   came from written in `soul-mark/v1/SOURCE.md`.
 - Never edited afterwards. Fixes and features go into v2.
 
-## 2. Soul Mark: Solid Tones, v2 (agent-ready)
+## 2. Soul Mark: Solid Tones, v2 (released)
 
 The same theme, built to the Baseline Rule. **This repo is where v2 is made.** ArtCraft gets a
 copy of the engine plus its own adapter (settings screen, CSS variables), sent once ArtCraft has
@@ -42,13 +46,16 @@ the copy drifts.
 - [x] **Skill and agent docs:** `soul-mark/v2/SKILL.md` and `AGENTS.md`.
 - [x] **Agent tests:** four tasks (can do, must refuse or ask, must not be fooled, must catch),
       graded by code. The runner (`npm run eval`) runs them against Claude or DeepSeek within a
-      dollar cap; the first paid runs are under way, with results in `soul-mark/v2/evals/results/`.
+      dollar cap. Round 4 (22 Nov 2026, 3 runs per task): all three AIs passed 12 of 12 and every
+      broken variant was caught; results in `soul-mark/v2/evals/results/`. 10 runs per task is the
+      default now (owner, 26 Dec 2026: "we go with better").
+- [ ] **The first full run** (10 per task) hasn't been done yet. It costs money, so a person starts it.
 - [x] **Adapters:** web (CSS variables) and Tailwind are done through `export`. Android (30 Nov 2026):
       `soul-mark/v2/adapters/android`, the exact engine bundled for Android's JavaScriptSandbox, every
       signature composed ahead, and the Kotlin to read it. The app palette (`src/app-palette.ts`) gives
       every app the same flat palette from any family, measured at AA for every signature.
 
-## 3. Soul Mark: Gradients
+## 3. Soul Mark: Gradients (released)
 
 **Its own theme, beside Soul Mark: Solid Tones** (the owner's call: one picker for both was too
 crowded). Settings › Appearance offers three cards: ArtCraft, Soul Mark: Solid Tones and
@@ -63,7 +70,7 @@ code says which one it belongs to (SM1 solid, SM2 gradient). Gradients starts fr
 - The guard checks text on every color and on the blends between them.
 - Signature gradients first, led by Neon Deep.
 
-## 4. Soul Mark: Neon
+## 4. Soul Mark: Neon (released)
 
 For the futuristic digital craftsman. The grid comes from the people who build things: architects'
 blueprints, engineers' drafting tables, the floor of a 3D workspace. The neon comes from cyberpunk
@@ -85,18 +92,26 @@ dimmed in the others, and gone behind any window that draws its own.
 - [x] **In ArtCraft:** a fourth card, the glow on panels and buttons, the grid, and the two
       switches, on the fork's preview branch; approved by the owner on 22 Nov 2026.
 
-## 5. Soul Mark: Glass
+## 5. Soul Mark: Glass (released)
 
 Frosted, see-through backgrounds, windows and menus over a background, with clear text.
 
-## 6. Soul Mark: High Contrast
+- [x] **Engine** (`soul-mark/v2/src/glass.ts`): light or charcoal glass, frost, transparency and
+      darkening, every text measured over pure black and pure white behind the glass; SM4 theme codes.
+- [x] **Signature looks** (14) and nine original pictures; 41 more in theme pack 1.1.0.
+- [x] **Agent-ready:** theme files, the CLI, the MCP tools and the schemas all take Glass.
+- [x] **In the owner's apps:** see `docs/STANDARD.md`.
+- [ ] **Desktop:** see-through to the desktop behind the window (`docs/plans/GLASS_PLAN.md`). A plan only.
+
+## 6. Soul Mark: Patterns (next)
+
+Textures and patterns behind the interface. The hard part is keeping text readable over a pattern:
+every text has to be measured over the pattern's lightest and darkest points, as Glass does over black
+and white.
+
+## 7. Soul Mark: High Contrast
 
 Strong, clear color for people who need it and people who like it.
-
-## 7. Soul Mark: Patterns
-
-Textures and patterns behind the interface. Last, because keeping text readable over a pattern is
-the hardest problem here.
 
 ## Updates from this repo (22 Dec 2026)
 
@@ -115,6 +130,8 @@ The owner's ask: every app with Soul Mark can update from this repo, like the ap
 - [x] **ArtCraft (fork pull request 7, its own version):** engine 2.0.0 exactly, the Theme pack in
       Settings > Appearance, and a link back. Pull request 984 stays fixes only; this goes to ArtCraft
       if and when they adopt it.
+- [ ] **Every app of the owner's updates its own Soul Mark** (owner, 26 Dec 2026): engine 2.0.0 and theme
+      packs from inside the app, one pull request per app. `docs/STANDARD.md` says where each one is.
 - [ ] **Engine update check for the owner's older copies:** apps already say when a newer engine is out;
       the owner updates their own copies with `sync-engine.mjs` for now.
 - [ ] **Wide backgrounds for more screen sizes** (later, owner's call).

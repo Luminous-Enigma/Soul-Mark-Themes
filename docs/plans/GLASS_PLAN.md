@@ -1,5 +1,8 @@
 # Plan: Soul Mark: Glass
 
+**Done and released** in engine 2.0.0 (22 Dec 2026). Kept as a record. Still only a plan: the ArtCraft desktop
+app see-through to the desktop behind its window.
+
 The owner's answers, 23 Nov 2026. Read with `GLASS_HANDOFF.md`.
 
 ## What Glass is

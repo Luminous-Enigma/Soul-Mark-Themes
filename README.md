@@ -196,7 +196,8 @@ it reads over any picture, your own included. Four pictures, each in four settin
 
 </details>
 
-All 15 signature themes, 16 signature gradients, 9 Neon looks and 14 Glass looks are listed in
+These 54 are built into the engine; theme packs add more (pack 1.1.0: 41 pictures for Glass and seven
+Neon looks). All 15 signature themes, 16 signature gradients, 9 Neon looks and 14 Glass looks are listed in
 [`soul-mark/v2/data/signatures.json`](soul-mark/v2/data/signatures.json).
 
 ---
@@ -206,15 +207,20 @@ All 15 signature themes, 16 signature gradients, 9 Neon looks and 14 Glass looks
 Soul Mark: Solid Tones (v1) is the theme contributed to
 [ArtCraft](https://github.com/storytold/artcraft-services).
 
-| Theme                      | What it is                                                                | Status                   |
-|----------------------------|---------------------------------------------------------------------------|--------------------------|
-| Soul Mark: Solid Tones, v1 | Solid colors with a readability guard, exactly as contributed to ArtCraft | After ArtCraft merges it |
-| Soul Mark: Solid Tones, v2 | The same theme, agent-ready: files, CLI, CI and MCP                       | Agent-ready              |
-| Soul Mark: Gradients       | Two or three colors flowing into each other, still readable               | Agent-ready; in preview  |
-| Soul Mark: Neon            | Futuristic craftsman: neon lines and a blueprint grid on near-black       | Agent-ready; in preview  |
-| Soul Mark: Glass           | Frosted, see-through backgrounds, windows and menus, with clear text      | Agent-ready; in preview  |
-| Soul Mark: High Contrast   | Strong, clear colors for anyone who wants them                            | Planned                  |
-| Soul Mark: Patterns        | Textures and patterns behind the interface                                | Planned                  |
+| Theme                      | What it is                                                                | Status                             |
+|----------------------------|---------------------------------------------------------------------------|------------------------------------|
+| Soul Mark: Solid Tones, v1 | Solid colors with a readability guard, exactly as contributed to ArtCraft | Added here once ArtCraft merges it |
+| Soul Mark: Solid Tones, v2 | The same theme, agent-ready: files, CLI, CI and MCP                       | Released (engine 2.0.0)            |
+| Soul Mark: Gradients       | Two or three colors flowing into each other, still readable               | Released (engine 2.0.0)            |
+| Soul Mark: Neon            | Futuristic craftsman: neon lines and a blueprint grid on near-black       | Released (engine 2.0.0)            |
+| Soul Mark: Glass           | Frosted, see-through backgrounds, windows and menus, with clear text      | Released (engine 2.0.0)            |
+| Soul Mark: Patterns        | Textures and patterns behind the interface                                | Next                               |
+| Soul Mark: High Contrast   | Strong, clear colors for anyone who wants them                            | Planned, after Patterns            |
+
+Released means anyone can use it now, in any app: the engine and the theme packs are on the
+[Releases](https://github.com/Luminous-Enigma/Soul-Mark-Themes/releases) page, and the owner's own apps run them
+([where each app stands](docs/STANDARD.md#where-each-app-stands)). In ArtCraft itself, Solid Tones is still
+waiting to be merged.
 
 See [`docs/ROADMAP.md`](docs/ROADMAP.md) for the order and what each one includes.
 

@@ -1,6 +1,6 @@
 # Status
 
-Updated 23 Nov 2026.
+Updated 26 Dec 2026.
 
 ## Done
 
@@ -88,11 +88,9 @@ Updated 23 Nov 2026.
 
 ## Needs the owner
 
-| What                                                    | Why                                         |
-|---------------------------------------------------------|---------------------------------------------|
-| Run `doctor` on the Mac and send what it prints         | Shows what's installed and what's missing   |
-| Run `build` when ready, and send the end of `build.log` | The first real proof, and the next patches  |
-| Open the app (right-click › Open) and say what happens  | Only Catalina itself proves the app runs    |
+Nothing to get ArtCraft running: it has run on the Catalina Mac since 25 Nov 2026. The `doctor` and `build`
+steps below are for a newer ArtCraft version. This patcher builds ArtCraft only; PhotoCraft and the other
+Crafting Apps are separate apps, and nobody has tried one on Catalina yet.
 
 ## Watch for on the Mac
 
