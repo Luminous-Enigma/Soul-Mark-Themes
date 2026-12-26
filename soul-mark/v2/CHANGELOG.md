@@ -7,6 +7,8 @@ Soul Mark v2's core. Versions follow semantic versioning (breaking.feature.fix).
 
 Tools and tests only; the engine apps copy is still 2.0.0, unchanged.
 
+- **Pack 1.1.1: the Dreamina pictures' license, made clear.** The same pictures and looks as 1.1.0. The 41 pictures
+  made with Dreamina aren't under the MIT license; `packs/NOTICE.md` lists them and travels in the pack's zip.
 - **Agent tests run 10 times per task by default** (the full tier); 3 (quick) is for a cheap first look.
 - **`sync-engine.mjs copy android`** takes the Glass pictures only, not every pack picture (24 MB), and writes
   the commit of the release it copied.

@@ -55,6 +55,14 @@ describe("the pack in this repo", () => {
     }
   });
 
+  it("NOTICE.md, here and at the top of the repo, lists every picture outside Glass's own nine", () => {
+    for (const file of ["packs/NOTICE.md", "../../NOTICE.md"]) {
+      const listed = [...readFileSync(fileURLToPath(here(file)), "utf8").matchAll(/\(`([a-z0-9-]+)`\)/g)].map((m) => m[1]).sort();
+      const others = buildManifest(PACKS).pictures.filter((p) => !p.wide.startsWith("glass/")).map((p) => p.id).sort();
+      expect(listed, file).toEqual(others);
+    }
+  });
+
   it("needs no newer engine than this one", () => {
     expect(needsNewerEngine(readManifest(buildManifest(PACKS)))).toBe(false);
   });

@@ -13,12 +13,16 @@ update (see "Engine releases" in [`../README.md`](../README.md)).
 |---------------------|--------------------------------------------------------------------------------|
 | `pack.json`         | The pack, written by hand: version, notes, pictures and looks                  |
 | `manifest.json`     | Made by `soul-mark pack build`: `pack.json` plus every file's size and sha256  |
+| `NOTICE.md`         | Which pictures the MIT license doesn't cover; it travels in the pack's zip     |
 | `<group>/`          | Wide pictures (at least 1920×1080), one per picture id                         |
 | `<group>/portrait/` | Tall pictures for phones (at least 1080×1920), same names                      |
 
 Groups: `glass` (Glass's own nine, pack 1.0.0), and from pack 1.1.0 the owner's Dreamina pictures in
 `realistic`, `gaming`, `tech`, `science`, `soft`, `modders` and `fantasy`. A Dreamina picture is tall;
 its wide file shows it whole in the middle over a soft blur of itself, until a real wide version is made.
+
+**License:** the Dreamina pictures aren't under Soul Mark's MIT license, and no license to them is granted here.
+[`NOTICE.md`](NOTICE.md) lists them. Glass's own nine pictures and every look are MIT.
 
 ## Add pictures or looks
 
@@ -28,6 +32,7 @@ its wide file shows it whole in the middle over a soft blur of itself, until a r
    codes name it.
 2. Add it to `pictures` in `pack.json`: `id`, `name` (shown in the app), `tone` (`light` or `dark`:
    which glass suits it first) and the two paths.
+   A picture that isn't yours to license under MIT also goes in `NOTICE.md`.
 3. A look is a name and a theme code (SM1 to SM4), made with `soul-mark compose`. Keep the guard on.
 4. Raise `version` in `pack.json`: the last number for a fix, the middle one for new pictures or looks.
 5. From `soul-mark/v2`, run:

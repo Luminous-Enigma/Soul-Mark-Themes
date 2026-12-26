@@ -137,7 +137,8 @@ The owner's ask: every app with Soul Mark can update from this repo, like the ap
 - [ ] **Wide backgrounds for more screen sizes** (later, owner's call).
 - [x] **The owner's Dreamina backgrounds:** pack 1.1.0 adds 41 pictures in seven groups (Realistic,
       Gaming, Tech, Science, Soft, Modders, Fantasy). Wide screens show each tall picture in the middle
-      over a soft blur of itself, until real wide versions are made.
+      over a soft blur of itself, until real wide versions are made. They aren't under the MIT license
+      (`NOTICE.md`); pack 1.1.1 says so.
 
 ## Soul Mark in every Crafting App
 
