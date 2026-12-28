@@ -3,9 +3,10 @@
 Soul Mark's code, colors, looks, theme codes and docs are under the [MIT License](../../../LICENSE). **The 41
 pictures listed here are not.**
 
-They were made with Dreamina, an AI image service. Whether they may be used commercially isn't settled, so no
+They were made with AI image services: each tall picture with Dreamina, and the real wide versions that pack 1.2.0
+adds for 23 of them with Midjourney and ChatGPT. Whether they may be used commercially isn't settled, so no
 license to them is granted here: not to sell them, and not to use, copy or share them in anything of yours. If you
-build on Soul Mark, leave them out or put your own pictures in their place. For Dreamina's own terms, ask Dreamina.
+build on Soul Mark, leave them out or put your own pictures in their place. For each service's own terms, ask that service.
 
 ## Which pictures
 

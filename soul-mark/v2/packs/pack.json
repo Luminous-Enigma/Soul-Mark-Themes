@@ -2,7 +2,7 @@
   "$schema": "../schema/pack.schema.json",
   "version": "1.2.0",
   "engine": "2.0.0",
-  "notes": "Real wide versions for 23 of the pictures from pack 1.1.0, made by the owner, so computers and tablets show the whole scene instead of a tall picture over a soft blur. The other 18 keep the blurred sides. Same pictures, looks and license as 1.1.1: the AI-made pictures are not under Soul Mark's MIT license; NOTICE.md in the pack lists them.",
+  "notes": "Real wide versions for 23 of the pictures from pack 1.1.0, made by the owner in Midjourney and ChatGPT, so computers and tablets show the whole scene instead of a tall picture over a soft blur. The other 18 keep the blurred sides. Same pictures, looks and license as 1.1.1: the AI-made pictures are not under Soul Mark's MIT license; NOTICE.md in the pack lists them.",
   "pictures": [
     {
       "id": "quartz",
