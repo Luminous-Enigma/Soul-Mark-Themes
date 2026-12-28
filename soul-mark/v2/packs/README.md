@@ -19,7 +19,7 @@ update (see "Engine releases" in [`../README.md`](../README.md)).
 
 Groups: `glass` (Glass's own nine, pack 1.0.0), and from pack 1.1.0 the owner's Dreamina pictures in
 `realistic`, `gaming`, `tech`, `science`, `soft`, `modders` and `fantasy`. A Dreamina picture is tall;
-its wide file shows it whole in the middle over a soft blur of itself, until a real wide version is made.
+from pack 1.2.0, 23 of them have a real wide version; the other 18 have a wide file that shows the tall picture whole in the middle over a soft blur of itself.
 
 **License:** the Dreamina pictures aren't under Soul Mark's MIT license, and no license to them is granted here.
 [`NOTICE.md`](NOTICE.md) lists them. Glass's own nine pictures and every look are MIT.
