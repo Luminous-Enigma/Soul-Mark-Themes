@@ -1,8 +1,8 @@
 {
   "format": 1,
-  "version": "1.1.1",
+  "version": "1.2.0",
   "engine": "2.0.0",
-  "notes": "The same pictures and looks as 1.1.0, with their license made clear: the 41 pictures made with Dreamina (Realistic, Gaming, Tech, Science, Soft, Modders and Fantasy) are not under Soul Mark's MIT license. Whether they may be used commercially isn't settled, and no license to them is granted here. Glass's own nine pictures and every look are still MIT. NOTICE.md in the pack lists them.",
+  "notes": "Real wide versions for 23 of the pictures from pack 1.1.0, made by the owner in Midjourney and ChatGPT, so computers and tablets show the whole scene instead of a tall picture over a soft blur. The other 18 keep the blurred sides. Same pictures, looks and license as 1.1.1: the AI-made pictures are not under Soul Mark's MIT license; NOTICE.md in the pack lists them.",
   "pictures": [
     {
       "id": "quartz",
@@ -388,8 +388,8 @@
   "files": [
     {
       "path": "fantasy/castle.jpg",
-      "bytes": 173619,
-      "sha256": "bf12d020c6098445cdd51f736917957fa52575a8af5f597aa8e6321d0bc71d78"
+      "bytes": 450415,
+      "sha256": "4dc5f9e944b565d5dbeb9c09020e5aadfc66ea324bfa146b08e861d69b6e4311"
     },
     {
       "path": "fantasy/dragon.jpg",
@@ -423,8 +423,8 @@
     },
     {
       "path": "fantasy/portal.jpg",
-      "bytes": 233181,
-      "sha256": "df88fd760c22e445e0118a5b5b0d28d3843dcd4fd8634a3e834a89d444873b67"
+      "bytes": 632836,
+      "sha256": "110e21fa0e70368d6cdbe4b9246b2997c70f527627df5d14a827c396ade2ebfd"
     },
     {
       "path": "fantasy/portrait/castle.jpg",
@@ -488,8 +488,8 @@
     },
     {
       "path": "fantasy/starship-dusk.jpg",
-      "bytes": 138761,
-      "sha256": "b3dddf801c18b7f833f170f8331139aee5a2b2db5868376ca0b667ae74d2cfc4"
+      "bytes": 264668,
+      "sha256": "95740968d076ff5dce7138ad289115f2d114a757f4ad81317df96c61205833cb"
     },
     {
       "path": "fantasy/starship.jpg",
@@ -498,23 +498,23 @@
     },
     {
       "path": "gaming/crystal-cave.jpg",
-      "bytes": 197257,
-      "sha256": "3ad4e6452eb9b2b84b23e94dee5e1e02566d1ea5ca15aac05c2e4626c75e54fc"
+      "bytes": 467746,
+      "sha256": "d129078dd4cec020da17c3ee28a6d92d13e4efad9ed44a25f761988f763935d3"
     },
     {
       "path": "gaming/mech.jpg",
-      "bytes": 117543,
-      "sha256": "d38d7310e2378177ce8031260aa90a88baea7dadd5850e12840e5115fc7c9271"
+      "bytes": 363570,
+      "sha256": "cbea6ce09760842dc73fbf948e2c70880e73cc115f38e2ded61bc26a9375f811"
     },
     {
       "path": "gaming/neon-rooftop.jpg",
-      "bytes": 211715,
-      "sha256": "42073108321bc1abf5191b552686103d560db6071512f787feb4a773e5fb19f3"
+      "bytes": 421996,
+      "sha256": "5265a81961ec4c3c3232928a69a6d9fbdf7d9d55e65fa6d64807d0a194d553f0"
     },
     {
       "path": "gaming/pixel-city.jpg",
-      "bytes": 150564,
-      "sha256": "1cdc21dc7171fda3e9ec6e8c3f8877f12a70dd138d15e455142bee79b48dc8ad"
+      "bytes": 241886,
+      "sha256": "e0926aa174aa3f5190d051b8e3ec37364cc02f45eb9d5a7bbf3cbc7520302d70"
     },
     {
       "path": "gaming/portrait/crystal-cave.jpg",
@@ -543,8 +543,8 @@
     },
     {
       "path": "gaming/sky-islands.jpg",
-      "bytes": 142321,
-      "sha256": "2dbb1835522dd3ed4aebce67480232284ae816187ef6808a11dd05e6f48f189f"
+      "bytes": 296091,
+      "sha256": "84baaca2b315092c0c673c879d564f5d004aa791a5bb9c82b20156cfdcd66653"
     },
     {
       "path": "glass/aurora.jpg",
@@ -638,13 +638,13 @@
     },
     {
       "path": "modders/blueprint.jpg",
-      "bytes": 199378,
-      "sha256": "67ecc8ee397d784c81c602c52142cbe11f512f6a3ce0d94cf72f27eff1022bb2"
+      "bytes": 483099,
+      "sha256": "ada5dad549de58205c82c430f1ad1533f1b05aed689af9154ef17b59100cfbdb"
     },
     {
       "path": "modders/cyberdeck.jpg",
-      "bytes": 180016,
-      "sha256": "0254065ecf76ab3847892989b28da6d8ab670c78cd0449fee327781f737164e6"
+      "bytes": 273545,
+      "sha256": "85572814705c125bdf5bda504d8b9d67b7891d3e8caa15b6f7e46eac8c52a976"
     },
     {
       "path": "modders/handheld-starry.jpg",
@@ -653,13 +653,13 @@
     },
     {
       "path": "modders/handheld.jpg",
-      "bytes": 146419,
-      "sha256": "12f664172df633f0847ce93cc2e114e6e55e88559447146e4b2252fc25d36738"
+      "bytes": 128723,
+      "sha256": "e6ad80759f46bd03440de21e0f7d0ba7bcffa407951dd260a33853b43b7a38a8"
     },
     {
       "path": "modders/keyboard.jpg",
-      "bytes": 178641,
-      "sha256": "58b31fcb951552ded5ba1dee30d15fda9b37397c7179fc709e0175ef1b6eb6b7"
+      "bytes": 549883,
+      "sha256": "b2016306dde4723b68bb638df71a3d6804b68b5e9ce71262b2d7a9d4bee32cf9"
     },
     {
       "path": "modders/portrait/blueprint.jpg",
@@ -693,18 +693,18 @@
     },
     {
       "path": "modders/printer.jpg",
-      "bytes": 136419,
-      "sha256": "1b155b22f444e01ff283c4c17dd8849ed9d63eed0f3cab802629720e3651125b"
+      "bytes": 316294,
+      "sha256": "1af203375a7c7010812589b0415694e83f39da691e3d224a244bf932be3f1037"
     },
     {
       "path": "realistic/alpine-lake.jpg",
-      "bytes": 129849,
-      "sha256": "bc2ec144f43da1c04dd44c18c91df47af6f85311ca9ec925a7e81392115e56ca"
+      "bytes": 192152,
+      "sha256": "59a7d9702e17bb78530f0b608c668cf37906fa2b6f395e3769d1f18ab56c8f29"
     },
     {
       "path": "realistic/desert-stars.jpg",
-      "bytes": 150998,
-      "sha256": "ec440d28eff241a8279290eb41e40b96842949ea1db6c4bdb3da1fe87baf8d22"
+      "bytes": 460103,
+      "sha256": "29385eee573caabd178cf838cfa07441347052a0c8e32365af9122f787057e38"
     },
     {
       "path": "realistic/forest-light.jpg",
@@ -738,18 +738,18 @@
     },
     {
       "path": "realistic/rainy-street.jpg",
-      "bytes": 194738,
-      "sha256": "6004c4ce8268cd2bdb1d8d1945b6debc3ca7d08693d2c19bd964d726176a2ae5"
+      "bytes": 407546,
+      "sha256": "df18991cc9c35af2174e3e1ff7e06230803843b4c639a05092e0ef21fb3bb775"
     },
     {
       "path": "realistic/under-the-sea.jpg",
-      "bytes": 132488,
-      "sha256": "5e6ff738d1be9c694ad7a52c6307796e6d35bd372048c02cf3263531cffe245f"
+      "bytes": 317931,
+      "sha256": "3004482686d54fff155c0c87f8f241ba7eff7450db0cb2212553219d9975946e"
     },
     {
       "path": "science/dna.jpg",
-      "bytes": 132356,
-      "sha256": "ffb7b8a815c7de8df6aab56d2a006f41d04812088fc683a40fb56768b7580c97"
+      "bytes": 335499,
+      "sha256": "ad04d60190ddf4489cf8fd67274b48e6690cb84bcf2f58c8ea61c3fa1a8fee49"
     },
     {
       "path": "science/earth-night.jpg",
@@ -783,13 +783,13 @@
     },
     {
       "path": "science/snowflake.jpg",
-      "bytes": 127563,
-      "sha256": "40273009de162f33877ee81b27043f133fc287da9e07960086e45906105895ff"
+      "bytes": 239877,
+      "sha256": "9758a4bee29ef405dd57ec3d745f0cc1b517bb0813c95020d427605105d194a5"
     },
     {
       "path": "soft/blossoms.jpg",
-      "bytes": 152341,
-      "sha256": "c9c42a92841829b695cd9579d79ed11665a69b2639f7733f7ff6689c6ce8160d"
+      "bytes": 299110,
+      "sha256": "c9c98281817f63579a37c0ff3d93f3949b69e4d123d90bd3bf17cf1f7b8fe728"
     },
     {
       "path": "soft/bubbles.jpg",
@@ -798,13 +798,13 @@
     },
     {
       "path": "soft/lavender.jpg",
-      "bytes": 203434,
-      "sha256": "8260e38db85337a2d68a5760c4dbf2432e5130b7e907f6558952ad28aa8099af"
+      "bytes": 354291,
+      "sha256": "0da24ac30a8c740ba58592bfdb3ca4f5baac2836998b2df77256fc42c7aecd46"
     },
     {
       "path": "soft/pastel-sky.jpg",
-      "bytes": 94927,
-      "sha256": "3018219e1424e22ce2517595387913d54e24745ff0b553c128106f6e86a60939"
+      "bytes": 172940,
+      "sha256": "92c2a004e5eed4470b7e3a540be8b7bd3c27917927fde9c727d80da0f1dbf231"
     },
     {
       "path": "soft/portrait/blossoms.jpg",
@@ -838,8 +838,8 @@
     },
     {
       "path": "tech/circuit.jpg",
-      "bytes": 179091,
-      "sha256": "cd0581446d105d5cc3643a7499084b6ed83d2757bcdc444835eec2ba47dec41a"
+      "bytes": 287666,
+      "sha256": "09056f490161dc16a3cfd550d574a2fe99ea7a63441d9bf18bc54dd0b822b442"
     },
     {
       "path": "tech/data-center.jpg",

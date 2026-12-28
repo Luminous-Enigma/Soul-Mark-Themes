@@ -17,11 +17,12 @@ update (see "Engine releases" in [`../README.md`](../README.md)).
 | `<group>/`          | Wide pictures (at least 1920×1080), one per picture id                         |
 | `<group>/portrait/` | Tall pictures for phones (at least 1080×1920), same names                      |
 
-Groups: `glass` (Glass's own nine, pack 1.0.0), and from pack 1.1.0 the owner's Dreamina pictures in
-`realistic`, `gaming`, `tech`, `science`, `soft`, `modders` and `fantasy`. A Dreamina picture is tall;
-its wide file shows it whole in the middle over a soft blur of itself, until a real wide version is made.
+Groups: `glass` (Glass's own nine, pack 1.0.0), and from pack 1.1.0 the owner's AI-made pictures in
+`realistic`, `gaming`, `tech`, `science`, `soft`, `modders` and `fantasy`. Each tall one was made in Dreamina.
+From pack 1.2.0, 23 of them have a real wide version, made in Midjourney or ChatGPT; the other 18 have a wide file
+that shows the tall picture whole in the middle over a soft blur of itself.
 
-**License:** the Dreamina pictures aren't under Soul Mark's MIT license, and no license to them is granted here.
+**License:** these AI-made pictures aren't under Soul Mark's MIT license, and no license to them is granted here.
 [`NOTICE.md`](NOTICE.md) lists them. Glass's own nine pictures and every look are MIT.
 
 ## Add pictures or looks
